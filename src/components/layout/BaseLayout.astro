@@ -1,3 +1,4 @@
+
 ---
 import { ClientRouter } from 'astro:transitions'
 import Navbar from './Navbar.astro'
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const {
-  title = 'AGLETRAS — AI-Native Research & Intelligence',
+  title = 'AGLETRAS — Open-Source Intelligence & Research Infrastructure',
   description = 'Agletras builds research infrastructure and conducts corporate intelligence. We turn fragmented public records into structured, well-supported findings.',
   currentPath = Astro.url.pathname,
   ogImage = '/logo.png',
@@ -33,12 +34,12 @@ if (basePath && routePath.startsWith(basePath)) {
 }
 const cleanPath = routePath.replace(/\/+$/, '')
 
-const canonicalUrl = cleanPath === '' || cleanPath === '/' 
-  ? fullSitePrefix 
+const canonicalUrl = cleanPath === '' || cleanPath === '/'
+  ? fullSitePrefix
   : `${fullSitePrefix}${cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`}`
 
-const ogImageUrl = ogImage.startsWith('http') 
-  ? ogImage 
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
   : `${fullSitePrefix}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
 ---
 
@@ -47,6 +48,11 @@ const ogImageUrl = ogImage.startsWith('http')
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="oZ8pWW9CGUiBpruPbSxQyN548yV60FVTYgwqfoAU3n4" />
+
+    <!-- Primary SEO Metadata -->
     <meta name="description" content={description} />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -74,11 +80,14 @@ const ogImageUrl = ogImage.startsWith('http')
 
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+
     <script is:inline>
       document.documentElement.classList.add('js-motion-ready');
     </script>
+
     <ClientRouter />
   </head>
+
   <body>
     {/* Agletras Premium Bioluminescent Cursor System */}
     <BioluminescentCursor />
@@ -161,6 +170,7 @@ const ogImageUrl = ogImage.startsWith('http')
       }
 
       document.addEventListener('astro:page-load', setupPage)
+
       document.addEventListener('astro:before-swap', () => {
         if (activeRevealObserver) {
           activeRevealObserver.disconnect()
