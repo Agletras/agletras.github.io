@@ -1,4 +1,4 @@
-// @ts-check
+﻿// @ts-check
 import { defineConfig } from 'astro/config'
 import { fileURLToPath } from 'node:url'
 
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url'
  */
 function resolveSiteOrigin(raw) {
   if (raw === undefined || raw === null || raw.trim() === '') {
-    return 'https://hrudyanshkayastha.github.io'
+    return 'https://agletras.github.io'
   }
   const trimmed = raw.trim()
   let parsed
@@ -71,7 +71,7 @@ function resolveBasePath(raw) {
     return trimmed.startsWith('/') ? trimmed.replace(/\/+$/, '') : `/${trimmed.replace(/\/+$/, '')}`
   }
   // Default to repository project subpath for hrudyanshkayastha/agletras-intelligence
-  return '/agletras-intelligence'
+  return '/'
 }
 
 const site = resolveSiteOrigin(process.env.SITE_URL)
@@ -127,3 +127,4 @@ export default defineConfig({
     },
   },
 })
+
