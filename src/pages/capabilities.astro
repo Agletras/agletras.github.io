@@ -1,0 +1,443 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro'
+import McpToolDirectory from '@/components/product/McpToolDirectory.astro'
+import SecurityPrivacyMatrix from '@/components/product/SecurityPrivacyMatrix.astro'
+import { mcpProductData } from '@/lib/companyData'
+import { paths } from '@/lib/routes'
+
+const useCases = [
+  {
+    num: '01 // DUE DILIGENCE',
+    tag: 'OWNERSHIP LINEAGE',
+    title: 'Corporate Entity & Beneficial Ownership Diligence',
+    desc: 'Autonomous agents bound multi-source inquiries across corporate registries, official gazettes, and cross-border holding networks. Extracts shareholder networks and ultimate beneficial ownership structures directly linked to verifiable primary filings.',
+    tools: 'collect_sources · search_web · extract_pdf · save_evidence',
+  },
+  {
+    num: '02 // VETTING',
+    tag: 'EXECUTIVE INTEGRITY',
+    title: 'Leadership Background & Credential Verification',
+    desc: 'Systematic evaluation of executive employment timelines, past directorships, regulatory compliance records, and public digital exposure. Deterministic number and date checks immediately flag timeline conflicts.',
+    tools: 'extract_claims · verify_claims · analyze_conflicts',
+  },
+  {
+    num: '03 // SECURITY',
+    tag: 'THREAT SURFACE',
+    title: 'Brand Impersonation & Digital Attack Surface',
+    desc: 'Investigate external digital threats, fraudulent lookalike domain registrations, and deceptive counterparties targeting your organization. Socket-level NetPolicy prevents SSRF pivots during threat intelligence gathering.',
+    tools: 'fetch_url · search_web · monitor_add_target · monitor_changes',
+  },
+  {
+    num: '04 // COMPLIANCE',
+    tag: 'EVIDENTIARY PROVENANCE',
+    title: 'Regulatory & Compliance Evidence Provenance',
+    desc: 'Audit-ready evidentiary dossiers with unbroken citation chains for legal counsel, auditors, and compliance officers. Every assertion is tied to character offsets and SHA-256 hashes with zero dangling citations.',
+    tools: 'generate_markdown_report · generate_client_report · validate_report',
+  },
+]
+
+const platformSuites = [
+  {
+    num: '01 // INGESTION',
+    badge: '13 TOOLS',
+    title: 'Multi-Source Ingestion & Extraction',
+    desc: 'Equips agents with search_web, fetch_url, extract_pdf, extract_document (DOCX/XLSX/CSV), and collect_local_folder. Public web retrieval requires internet access, guarded by outbound NetPolicy blocking loopback, RFC1918 private IPs, and cloud metadata.',
+    tools: 'search_web · fetch_url · extract_pdf · collect_sources · extract_document',
+  },
+  {
+    num: '02 // EVIDENCE',
+    badge: '9 TOOLS',
+    title: 'Content-Addressed Evidence Store',
+    desc: 'Every source undergoes change detection through SHA-256 content hashing in local SQLite WAL storage. Text is segmented into deterministic passage slices with exact character offsets and page locators searchable via SQLite FTS5.',
+    tools: 'start_research_run · save_evidence · search_evidence · attach_citation',
+  },
+  {
+    num: '03 // VERIFICATION',
+    badge: '5 TOOLS',
+    title: 'Claim Extraction & Epistemic Engine',
+    desc: 'Extracts factual statements and maps them to exact passage locators. Evaluates claims into 6 unambiguous epistemic states: SUPPORTED, PARTIALLY SUPPORTED, CONTRADICTED, CONFLICTING EVIDENCE, UNSUPPORTED, and UNVERIFIABLE.',
+    tools: 'extract_claims · verify_claims · analyze_conflicts · validate_report',
+  },
+  {
+    num: '04 // ORCHESTRATION',
+    badge: '7 TOOLS',
+    title: 'Autonomous Orchestration & Planning',
+    desc: 'Orchestrates research agents under bounded execution budgets (subquestions, rounds, candidate caps). Enforces stopping rationale, logs immutable audit events, and populates validated corporate DOCX deliverable packages.',
+    tools: 'save_research_plan · update_subquestion · log_run_event · finish_research_run',
+  },
+  {
+    num: '05 // MEMORY',
+    badge: '4 TOOLS',
+    title: 'Continuous Monitoring & Project Memory',
+    desc: 'Recalls verified evidence and findings across historical research runs. Registers web pages and file targets for periodic change detection checks with SHA-256 diff hashing and historical modification tracking.',
+    tools: 'search_memory · monitor_add_target · monitor_check · monitor_changes',
+  },
+  {
+    num: '06 // VISUAL ANALYSIS',
+    badge: '2 TOOLS',
+    title: 'Visual Analysis & Image Research',
+    desc: 'Queries visual source metadata for candidate discovery across research targets. Performs visual analysis and OCR extraction via local image paths or optional external vision endpoints without breaking local-first workflows.',
+    tools: 'search_images · analyze_image',
+  },
+]
+---
+
+<BaseLayout
+  title="Capabilities — Investigative Use Cases & Research Platform | AGLETRAS"
+  description="Explore Agletras Intelligence capabilities across multi-source ingestion, SQLite WAL evidence storage, epistemic claim verification, and enterprise investigative use cases."
+  currentPath="/capabilities/"
+>
+  <div class="subpage-wrap">
+    {/* Page Hero */}
+    <section class="subpage-hero">
+      <div class="grid-container">
+        <div class="hero-col">
+          <div class="eyebrow-badge">
+            <span class="beacon-dot"></span>
+            <span>SYSTEM CAPABILITIES // VERIFIED PLATFORM &amp; USE CASES</span>
+          </div>
+
+          <h1 class="page-title font-display">
+            Platform &amp; Research <span class="text-emerald">Capabilities.</span>
+          </h1>
+
+          <p class="page-intro text-secondary">
+            How autonomous agents and analytical teams deploy {mcpProductData.name} ({mcpProductData.version}) across corporate due diligence, executive vetting, digital threat mapping, and compliance verification—backed by {mcpProductData.toolCount} registered MCP tools across 6 suites.
+          </p>
+
+          <div class="telemetry-strip panel-telemetry font-mono text-xs">
+            <div class="telemetry-item">
+              <span class="stat-num text-emerald font-bold">{mcpProductData.toolCount}</span>
+              <span class="stat-label text-muted">REGISTERED MCP TOOLS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="stat-num text-emerald font-bold">0</span>
+              <span class="stat-label text-muted">PAID API KEYS FOR CORE</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="stat-num text-emerald font-bold">LOCAL-FIRST</span>
+              <span class="stat-label text-muted">SQLITE WAL &amp; FTS5 INDEX</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="stat-num text-emerald font-bold">SHA-256</span>
+              <span class="stat-label text-muted">CONTENT HASHING &amp; DIFFS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Enterprise Investigative Use Cases */}
+    <section class="section-block" id="use-cases">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <span class="section-kicker font-mono text-xs text-emerald font-bold">VERIFIED INVESTIGATIVE USE CASES</span>
+          <h2 class="section-h2 font-display">Four Grounded Use Cases for Enterprise Intelligence</h2>
+          <p class="section-lead text-secondary text-sm">
+            Real-world corporate workflows supported by verifiable passage citations, character-offset anchors, and deterministic claim evaluation.
+          </p>
+        </div>
+
+        <div class="usecases-grid">
+          {useCases.map((uc) => (
+            <article class="cap-card panel-telemetry">
+              <div class="card-top font-mono text-xs">
+                <span class="text-emerald font-bold">{uc.num}</span>
+                <span class="text-muted">{uc.tag}</span>
+              </div>
+              <h3 class="card-title font-display">{uc.title}</h3>
+              <p class="text-secondary text-sm leading-relaxed">{uc.desc}</p>
+              <div class="cap-footer font-mono text-xs text-dim">
+                <span>Verified Tools: {uc.tools}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Six Core MCP Suites */}
+    <section class="section-block" id="suites">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <span class="section-kicker font-mono text-xs text-emerald font-bold">ARCHITECTURE // 6 TOOL SUITES</span>
+          <h2 class="section-h2 font-display">40 Registered MCP Tools Across 6 Functional Suites</h2>
+          <p class="section-lead text-secondary text-sm">
+            {mcpProductData.costQualification}
+          </p>
+        </div>
+
+        <div class="suites-grid">
+          {platformSuites.map((s) => (
+            <article class="suite-card panel-telemetry">
+              <div class="card-top font-mono text-xs">
+                <span class="text-emerald font-bold">{s.num}</span>
+                <span class="suite-badge text-muted">{s.badge}</span>
+              </div>
+              <h3 class="suite-title font-display">{s.title}</h3>
+              <p class="text-secondary text-sm leading-relaxed">{s.desc}</p>
+              <div class="cap-footer font-mono text-xs text-dim">
+                <span>{s.tools}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="directory-wrap">
+          <McpToolDirectory />
+        </div>
+
+        <div class="matrix-wrap">
+          <SecurityPrivacyMatrix />
+        </div>
+      </div>
+    </section>
+
+    {/* Bottom Navigation CTA */}
+    <section class="cta-section">
+      <div class="grid-container">
+        <div class="cta-panel panel-telemetry">
+          <div class="cta-info">
+            <span class="font-mono text-xs text-emerald font-bold">EXPLORE FURTHER</span>
+            <h2 class="cta-title font-display">Inspect the Five-Stage Workflow or Connect With Our Team</h2>
+            <p class="text-secondary text-sm leading-relaxed">
+              Review how Agletras advances every investigation from initial inquiry scoping through claim verification and Word (.docx) dossier delivery, or initiate a confidential commercial brief.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href={paths.workflow()} class="btn-primary">
+              <span>Explore Methodology &amp; Workflow</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href={paths.humanLed()} class="btn-secondary">
+              <span>Human-Led Research</span>
+            </a>
+            <a href={paths.contact()} class="btn-secondary">
+              <span>Contact Team</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .subpage-wrap {
+    padding-top: 100px;
+    padding-bottom: 120px;
+    background-color: var(--bg-deep);
+  }
+
+  .subpage-hero {
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 64px;
+  }
+
+  .hero-col {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .page-title {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .page-intro {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 72ch;
+  }
+
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 24px 28px;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .telemetry-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+  }
+
+  .section-block {
+    margin-bottom: 72px;
+  }
+
+  .section-header-col {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .section-kicker {
+    letter-spacing: 0.1em;
+  }
+
+  .section-h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .section-lead {
+    max-width: 74ch;
+    line-height: 1.6;
+  }
+
+  .usecases-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .suites-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .cap-card,
+  .suite-card {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .suite-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .suite-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .cap-footer {
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    margin-top: auto;
+    color: var(--text-muted);
+  }
+
+  .directory-wrap,
+  .matrix-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .cta-panel {
+    grid-column: 1 / -1;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border: 1px solid rgba(46, 186, 135, 0.3);
+  }
+
+  .cta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 78ch;
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .text-emerald {
+    color: var(--brand-green-bright);
+  }
+
+  @media (max-width: 1100px) {
+    .suites-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .telemetry-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .usecases-grid,
+    .suites-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .subpage-wrap {
+      padding-top: 84px;
+      padding-bottom: 80px;
+    }
+
+    .telemetry-strip {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .cap-card,
+    .suite-card,
+    .cta-panel {
+      padding: 24px 20px;
+    }
+
+    .cta-actions .btn-primary,
+    .cta-actions .btn-secondary {
+      width: 100%;
+    }
+  }
+</style>

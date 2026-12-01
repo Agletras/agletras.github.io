@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/components/layout/BaseLayout.astro'
+import InstagramIcon from '@/components/ui/InstagramIcon.astro'
 import { companyData } from '@/lib/companyData'
 ---
 
@@ -75,6 +76,18 @@ import { companyData } from '@/lib/companyData'
               <span class="text-muted">/</span>
               <a href={companyData.contacts.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-emerald">
                 LinkedIn ↗
+              </a>
+              <span class="text-muted">/</span>
+              <a
+                href={companyData.contacts.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-emerald contact-social-link"
+                aria-label="Agletras on Instagram"
+                title="Agletras on Instagram"
+              >
+                <InstagramIcon size={14} className="contact-social-icon" />
+                <span>Instagram ↗</span>
               </a>
             </div>
           </div>
@@ -225,6 +238,24 @@ import { companyData } from '@/lib/companyData'
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+
+  .contact-social-link span {
+    text-decoration: underline;
+  }
+
+  .contact-social-link :global(.contact-social-icon) {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .text-emerald {

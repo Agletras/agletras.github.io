@@ -10,6 +10,9 @@ assert(fs.existsSync(distDir), 'dist directory must exist')
 const requiredFiles = [
   'index.html',
   'intelligence/index.html',
+  'human-led/index.html',
+  'capabilities/index.html',
+  'workflow/index.html',
   'about/index.html',
   'contact/index.html',
   'terms/index.html',
@@ -18,6 +21,12 @@ const requiredFiles = [
   'robots.txt',
   'sitemap.xml',
   'logo.png',
+  'logo-source.jpg',
+  'logo-header.png',
+  'favicon-32x32.png',
+  'favicon-16x16.png',
+  'apple-touch-icon.png',
+  'og-image.png',
   // Backward-compatible redirect routes
   'research/index.html',
   'methodology/index.html',
@@ -34,10 +43,20 @@ assert(
   "paths must define canonical intelligence route"
 )
 assert(routesSource.includes("paths.intelligence()"), "allRoutes must include paths.intelligence()")
+assert(routesSource.includes("paths.humanLed()"), "allRoutes must include paths.humanLed()")
+assert(routesSource.includes("paths.capabilities()"), "allRoutes must include paths.capabilities()")
+assert(routesSource.includes("paths.workflow()"), "allRoutes must include paths.workflow()")
+assert(
+  routesSource.includes("return `${base}/#${path.slice(2)}`"),
+  "withBase must preserve '#' for root hash anchors ('/#anchor')"
+)
 
-// 2. Verify Navbar and Footer use canonical paths.intelligence()
+// 2. Verify Navbar and Footer use canonical route helpers
 const navbarSource = fs.readFileSync(path.resolve(process.cwd(), 'src/components/layout/Navbar.astro'), 'utf8')
 assert(navbarSource.includes("href: paths.intelligence()"), "Navbar must link to canonical paths.intelligence()")
+assert(navbarSource.includes("href: paths.humanLed()"), "Navbar must link to canonical paths.humanLed()")
+assert(navbarSource.includes("href: paths.capabilities()"), "Navbar must link to canonical paths.capabilities()")
+assert(navbarSource.includes("href: paths.workflow()"), "Navbar must link to canonical paths.workflow()")
 
 const footerSource = fs.readFileSync(path.resolve(process.cwd(), 'src/components/layout/Footer.astro'), 'utf8')
 assert(footerSource.includes("href={paths.intelligence()}"), "Footer must link to canonical paths.intelligence()")
@@ -52,16 +71,19 @@ for (const file of requiredFiles) {
 // 3. Verify sitemap.xml routes
 const sitemapContent = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8')
 
-const defaultSite = 'https://hrudyanshkayastha.github.io'
+const defaultSite = 'https://agletras.github.io'
 const testSiteOrigin = (process.env.SITE_URL?.trim() ? new URL(process.env.SITE_URL.trim()).origin : defaultSite).replace(/\/+$/, '')
 const testBasePath = process.env.BASE_PATH !== undefined
   ? (process.env.BASE_PATH.trim() === '/' || process.env.BASE_PATH.trim() === '' ? '' : process.env.BASE_PATH.trim().replace(/\/+$/, ''))
-  : '/agletras-intelligence'
+  : ''
 const testFullSiteUrl = `${testSiteOrigin}${testBasePath}`
 
 const expectedSitemapRoutes = [
   testFullSiteUrl,
   `${testFullSiteUrl}/intelligence`,
+  `${testFullSiteUrl}/human-led`,
+  `${testFullSiteUrl}/capabilities`,
+  `${testFullSiteUrl}/workflow`,
   `${testFullSiteUrl}/about`,
   `${testFullSiteUrl}/contact`,
   `${testFullSiteUrl}/privacy`,

@@ -1,0 +1,436 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro'
+import { methodologyStages, epistemicStandards } from '@/lib/companyData'
+import { paths } from '@/lib/routes'
+
+const executionStages = [
+  {
+    num: 'STAGE 01',
+    title: 'Plan & Bound',
+    desc: 'Formulate 3–8 targeted subquestions, establish research scope, and enforce strict budget caps (max 2 rounds, 4 candidates per question, 20 unique sources).',
+  },
+  {
+    num: 'STAGE 02',
+    title: 'Multi-Source Ingest',
+    desc: 'Collect web pages, PDFs, DOCX, XLSX, and CSV documents through SSRF-guarded fetchers (blocking RFC1918 & cloud metadata) with automatic format routing.',
+  },
+  {
+    num: 'STAGE 03',
+    title: 'Passage Indexing',
+    desc: 'Segment extracted text into deterministic character slices (start_offset, end_offset) with SHA-256 content hashes, page locators, and SQLite FTS5 indexing.',
+  },
+  {
+    num: 'STAGE 04',
+    title: 'Claim Verification',
+    desc: 'Evaluate factual statements directly against stored passage text into 6 explicit epistemic states: SUPPORTED, PARTIALLY SUPPORTED, CONTRADICTED, CONFLICTING EVIDENCE, UNSUPPORTED, and UNVERIFIABLE.',
+  },
+  {
+    num: 'STAGE 05',
+    title: 'Synthesis & Delivery',
+    desc: 'Render 10-section Markdown synthesis reports and populate corporate Word (.docx) packages validated to guarantee zero dangling citations.',
+  },
+]
+---
+
+<BaseLayout
+  title="Methodology & Research Workflow — AGLETRAS"
+  description="Explore Agletras's five-stage execution pipeline, six-stage analytical lifecycle, and five-tier epistemic evidence classification framework."
+  currentPath="/workflow/"
+>
+  <div class="subpage-wrap">
+    {/* Hero */}
+    <section class="subpage-hero">
+      <div class="grid-container">
+        <div class="hero-col">
+          <div class="eyebrow-badge">
+            <span class="beacon-dot"></span>
+            <span>METHODOLOGY &amp; WORKFLOW // EPISTEMIC RIGOR</span>
+          </div>
+
+          <h1 class="page-title font-display">
+            Execution Workflow &amp; <span class="text-emerald">Epistemic Methodology.</span>
+          </h1>
+
+          <p class="page-intro text-secondary">
+            Every Agletras investigation—whether agent-orchestrated or human-led—follows a disciplined sequence separating raw source preservation, verbatim passage indexing, hypothesis evaluation, and validated reporting.
+          </p>
+
+          <div class="telemetry-rules font-mono text-xs text-muted">
+            <span>5-STAGE SYSTEM PIPELINE</span>
+            <span class="separator">/</span>
+            <span>6-STAGE ANALYTICAL LIFECYCLE</span>
+            <span class="separator">/</span>
+            <span>5-TIER EPISTEMIC STANDARD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Part 1: Five-Stage Automated Research Workflow */}
+    <section class="section-block" id="execution-pipeline">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <span class="section-kicker font-mono text-xs text-emerald font-bold">EXECUTION PIPELINE</span>
+          <h2 class="section-h2 font-display">The Five-Stage Research Workflow</h2>
+          <p class="section-lead text-secondary text-sm">
+            How Agletras Intelligence bounds investigative scope, retrieves primary public sources safely, indexes passages, and verifies claims before synthesis.
+          </p>
+        </div>
+
+        <div class="pipeline-5-grid">
+          {executionStages.map((step) => (
+            <article class="workflow-step panel-telemetry">
+              <span class="font-mono text-xs text-emerald font-bold">{step.num}</span>
+              <h3 class="step-title font-display">{step.title}</h3>
+              <p class="text-secondary text-xs leading-relaxed">{step.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Part 2: Six-Stage Analytical Lifecycle */}
+    <section class="section-block" id="analytical-lifecycle">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <span class="section-kicker font-mono text-xs text-emerald font-bold">HUMAN-LED ANALYTICAL GOVERNANCE</span>
+          <h2 class="section-h2 font-display">Six-Stage Investigative Lifecycle</h2>
+          <p class="section-lead text-secondary text-sm">
+            Auditable verification gates governing scoping, public collection, multi-registry correlation, alternative hypothesis testing, and executive dossier preparation.
+          </p>
+        </div>
+
+        <div class="lifecycle-grid">
+          {methodologyStages.map((stage) => (
+            <article class="lifecycle-card panel-telemetry">
+              <div class="card-top font-mono text-xs">
+                <span class="text-emerald font-bold">STEP {stage.step} // {stage.phase.toUpperCase()}</span>
+                <span class="text-muted">{stage.shortLabel.toUpperCase()}</span>
+              </div>
+              <h3 class="lifecycle-title font-display">{stage.title}</h3>
+              <p class="text-secondary text-sm leading-relaxed">{stage.summary}</p>
+              <div class="gate-box font-mono text-xs">
+                <div class="gate-row">
+                  <span class="text-muted">VERIFICATION GATE:</span>
+                  <p class="text-secondary leading-relaxed">{stage.verificationChecks}</p>
+                </div>
+                <div class="gate-row">
+                  <span class="text-emerald font-bold">EXPECTED ARTIFACT:</span>
+                  <p class="text-primary font-bold">{stage.expectedArtifact}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Part 3: Five-Tier Epistemic Evidence Classification */}
+    <section class="section-block" id="epistemic-standards">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <span class="section-kicker font-mono text-xs text-emerald font-bold">ADMISSIBLE EVIDENCE CLASSIFICATION</span>
+          <h2 class="section-h2 font-display">Five-Tier Epistemic Standard</h2>
+          <p class="section-lead text-secondary text-sm">
+            We explicitly separate primary verified facts from indicators, reasoned inferences, working assumptions, and unresolved public-record gaps—with zero fabricated percentage scores.
+          </p>
+        </div>
+
+        <div class="epistemic-list">
+          {epistemicStandards.map((std, index) => (
+            <article class="epistemic-row panel-telemetry">
+              <div class="tier-id font-mono text-xs">
+                <span class="text-muted">TIER 0{index + 1}</span>
+                <span class="tier-name text-emerald font-bold">{std.label}</span>
+                <span class="text-dim">{std.code}</span>
+              </div>
+
+              <div class="tier-def">
+                <span class="font-mono text-xs text-muted">ADMISSIBILITY STANDARD:</span>
+                <p class="text-primary text-sm leading-relaxed">{std.definition}</p>
+              </div>
+
+              <div class="tier-ex font-mono text-xs">
+                <span class="text-emerald">ILLUSTRATIVE EXAMPLE:</span>
+                <p class="text-secondary leading-relaxed">"{std.example}"</p>
+              </div>
+
+              <div class="tier-conf font-mono text-xs">
+                <span class="text-muted">CONFIDENCE CLASSIFICATION:</span>
+                <span class="text-primary font-bold">{std.confidenceRange}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section class="cta-section">
+      <div class="grid-container">
+        <div class="cta-panel panel-telemetry">
+          <div class="cta-info">
+            <span class="font-mono text-xs text-emerald font-bold">READY TO ENGAGE</span>
+            <h2 class="cta-title font-display">Apply Rigorous Epistemic Verification to Your Decisions</h2>
+            <p class="text-secondary text-sm leading-relaxed">
+              Review our platform capabilities, examine our human-led investigative mandates, or initiate a confidential scoping conversation.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href={paths.contact()} class="btn-primary">
+              <span>Contact Intelligence Team</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href={paths.intelligence()} class="btn-secondary">
+              <span>Agletras Intelligence</span>
+            </a>
+            <a href={paths.humanLed()} class="btn-secondary">
+              <span>Human-Led Research</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .subpage-wrap {
+    padding-top: 100px;
+    padding-bottom: 120px;
+    background-color: var(--bg-deep);
+  }
+
+  .subpage-hero {
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 64px;
+  }
+
+  .hero-col {
+    grid-column: 1 / -1;
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .page-title {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .page-intro {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 70ch;
+  }
+
+  .telemetry-rules {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .separator {
+    color: var(--border-subtle);
+  }
+
+  .section-block {
+    margin-bottom: 72px;
+  }
+
+  .section-header-col {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .section-kicker {
+    letter-spacing: 0.1em;
+  }
+
+  .section-h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .section-lead {
+    max-width: 74ch;
+    line-height: 1.6;
+  }
+
+  .pipeline-5-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .workflow-step {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .lifecycle-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .lifecycle-card {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .lifecycle-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .gate-box {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gate-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .epistemic-list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .epistemic-row {
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 160px 1.2fr 1.2fr 220px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .tier-id,
+  .tier-def,
+  .tier-ex,
+  .tier-conf {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tier-name {
+    font-size: 1rem;
+  }
+
+  .cta-panel {
+    grid-column: 1 / -1;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border: 1px solid rgba(46, 186, 135, 0.3);
+  }
+
+  .cta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 78ch;
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .text-emerald {
+    color: var(--brand-green-bright);
+  }
+
+  @media (max-width: 1200px) {
+    .pipeline-5-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lifecycle-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .epistemic-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .subpage-wrap {
+      padding-top: 84px;
+      padding-bottom: 80px;
+    }
+
+    .pipeline-5-grid,
+    .lifecycle-grid,
+    .epistemic-row {
+      grid-template-columns: 1fr;
+    }
+
+    .lifecycle-card,
+    .epistemic-row,
+    .cta-panel {
+      padding: 24px 20px;
+    }
+
+    .cta-actions .btn-primary,
+    .cta-actions .btn-secondary {
+      width: 100%;
+    }
+  }
+</style>

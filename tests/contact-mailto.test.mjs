@@ -45,7 +45,7 @@ assert(
   'contact.astro must NOT wrap corporate email in an anchor link'
 )
 
-// 4. Verify official GitHub and LinkedIn links are preserved
+// 4. Verify official GitHub, LinkedIn, and Instagram links are preserved
 assert(
   contactSource.includes('companyData.contacts.socials.github'),
   'contact.astro must preserve official GitHub repository link'
@@ -53,6 +53,10 @@ assert(
 assert(
   contactSource.includes('companyData.contacts.socials.linkedin'),
   'contact.astro must preserve official LinkedIn profile link'
+)
+assert(
+  contactSource.includes('companyData.contacts.socials.instagram'),
+  'contact.astro must include official Instagram profile link'
 )
 
 // 5. Verify absence of any form or backend infrastructure
@@ -94,6 +98,18 @@ if (fs.existsSync(distContactPath)) {
     !distContact.includes('<a class="channel-email"'),
     'dist/contact/index.html channel-email must NOT be an anchor tag'
   )
+
+  const officialIg = 'https://www.instagram.com/agletras.auto/'
+  assert(!distContact.includes('agletras.ai'), 'dist/contact/index.html must NOT contain outdated agletras.ai URL')
+  const igSectionMatch = distContact.match(/CODE\s*(?:&amp;|&)\s*SOCIAL:[\s\S]*?<\/div>/)
+  assert(igSectionMatch, 'dist/contact/index.html must render CODE & SOCIAL section')
+  assert(
+    igSectionMatch[0].includes(`href="${officialIg}"`) &&
+      igSectionMatch[0].includes('target="_blank"') &&
+      igSectionMatch[0].includes('rel="noopener noreferrer"') &&
+      igSectionMatch[0].includes('Instagram ↗'),
+    'Contact CODE & SOCIAL section must link to https://www.instagram.com/agletras.auto/ with Instagram ↗ label, icon, and safe tab attributes'
+  )
 }
 
-console.log('✓ All mailto removal verifications and plain-text email checks passed successfully.')
+console.log('✓ All mailto removal verifications, plain-text email, and official Instagram social link checks passed successfully.')

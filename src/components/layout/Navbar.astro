@@ -1,5 +1,5 @@
 ---
-import { paths, withBase } from '@/lib/routes'
+import { paths, withBase, normalizePath, BASE_PATH } from '@/lib/routes'
 
 interface Props {
   currentPath?: string
@@ -7,12 +7,23 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props
 
+const stripBase = (rawPath: string): string => {
+  const pathOnly = rawPath.split('#')[0] || '/'
+  const norm = normalizePath(pathOnly)
+  if (BASE_PATH && norm.startsWith(BASE_PATH)) {
+    return normalizePath(norm.slice(BASE_PATH.length) || '/')
+  }
+  return norm
+}
+
+const activeNormalizedPath = stripBase(currentPath)
+
 const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
   { label: 'Home', href: paths.home() },
   { label: 'Agletras Intelligence', href: paths.intelligence() },
-  { label: 'Human-Led Research', href: withBase('/#human-led') },
-  { label: 'Capabilities', href: withBase('/#capabilities') },
-  { label: 'Methodology', href: paths.methodology() },
+  { label: 'Human-Led Research', href: paths.humanLed() },
+  { label: 'Capabilities', href: paths.capabilities() },
+  { label: 'Methodology', href: paths.workflow() },
   { label: 'About', href: paths.about() },
   { label: 'Contact', href: paths.contact() },
 ]
@@ -24,10 +35,11 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
     <div class="brand-col">
       <a href={paths.home()} class="brand-link" aria-label="Agletras Home">
         <img 
-          src={withBase('/logo.png')} 
+          src={withBase('/logo-header.png')}
+          srcset={`${withBase('/logo-header.png')} 1x, ${withBase('/logo.png')} 2x`}
           alt="Agletras Logo" 
-          width="36" 
-          height="36" 
+          width="40"
+          height="40"
           class="brand-logo" 
           loading="eager" 
           decoding="async"
@@ -43,7 +55,11 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
     <nav class="nav-col" aria-label="Primary Navigation">
       <ul class="nav-list">
         {navLinks.map((link) => {
-          const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+          const normLink = stripBase(link.href)
+          const isActive =
+            normLink === '/'
+              ? activeNormalizedPath === '/'
+              : activeNormalizedPath === normLink || activeNormalizedPath.startsWith(`${normLink}/`)
           return (
             <li>
               <a 
@@ -158,10 +174,13 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
 
   .brand-logo {
     display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
     object-fit: contain;
-    border-radius: 4px;
-    filter: grayscale(100%) contrast(210%) brightness(125%) drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
-    mix-blend-mode: screen;
+    border-radius: 6px;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    box-shadow: 0 0 12px rgba(46, 186, 135, 0.22);
   }
 
   .brand-titles {
@@ -417,11 +436,14 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
 </style>
 
 <script>
-  const toggle = document.getElementById('mobile-nav-toggle') as HTMLButtonElement | null
-  const drawer = document.getElementById('mobile-nav-drawer') as HTMLElement | null
-  const header = document.getElementById('site-header') as HTMLElement | null
+  function initMobileNav() {
+    const toggle = document.getElementById('mobile-nav-toggle') as HTMLButtonElement | null
+    const drawer = document.getElementById('mobile-nav-drawer') as HTMLElement | null
+    const header = document.getElementById('site-header') as HTMLElement | null
 
-  if (toggle && drawer) {
+    if (!toggle || !drawer || toggle.dataset.bound === 'true') return
+    toggle.dataset.bound = 'true'
+
     const closeDrawer = () => {
       drawer.classList.remove('is-open')
       if (header) header.classList.remove('is-menu-open')
@@ -443,7 +465,7 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
     })
 
     // Close on mobile link click
-    drawer.querySelectorAll('a').forEach(link => {
+    drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeDrawer)
     })
 
@@ -455,4 +477,10 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
       }
     })
   }
+
+  initMobileNav()
+  document.addEventListener('astro:page-load', () => {
+    document.body.style.overflow = ''
+    initMobileNav()
+  })
 </script>

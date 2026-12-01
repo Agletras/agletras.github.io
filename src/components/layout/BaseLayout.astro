@@ -20,7 +20,7 @@ const {
   title = 'AGLETRAS — Open-Source Intelligence & Research Infrastructure',
   description = 'Agletras builds research infrastructure and conducts corporate intelligence. We turn fragmented public records into structured, well-supported findings.',
   currentPath = Astro.url.pathname,
-  ogImage = '/logo.png',
+  ogImage = '/og-image.png',
   noindex = false,
 } = Astro.props
 
@@ -56,7 +56,10 @@ const ogImageUrl = ogImage.startsWith('http')
     <meta name="description" content={description} />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16x16.png')} />
     <link rel="icon" type="image/png" href={withBase('/logo.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
@@ -70,13 +73,17 @@ const ogImageUrl = ogImage.startsWith('http')
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Agletras Intelligence official tree emblem" />
 
     <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <meta name="twitter:url" content={canonicalUrl} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="Agletras Intelligence official tree emblem" />
 
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

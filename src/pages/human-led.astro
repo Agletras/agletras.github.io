@@ -1,0 +1,400 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro'
+import { researchDomains, companyData } from '@/lib/companyData'
+import { paths } from '@/lib/routes'
+
+const primaryDomains = researchDomains.filter((d) => d.category === 'primary')
+const supportingDomains = researchDomains.filter((d) => d.category === 'supporting')
+---
+
+<BaseLayout
+  title="Human-Led Research — Corporate Investigations & Advisory | AGLETRAS"
+  description="Lawful, human-led open-source investigations into commercial counterparties, corporate ownership lineage, executive backgrounds, and online brand threats."
+  currentPath="/human-led/"
+>
+  <div class="subpage-wrap">
+    {/* Page Hero */}
+    <section class="subpage-hero">
+      <div class="grid-container">
+        <div class="hero-col">
+          <div class="eyebrow-badge">
+            <span class="beacon-dot"></span>
+            <span>COMMERCIAL ADVISORY PRACTICE // EXECUTIVE INVESTIGATIONS</span>
+          </div>
+
+          <h1 class="page-title font-display">
+            Human-Led <span class="text-emerald">Research.</span>
+          </h1>
+
+          <p class="page-intro text-secondary">
+            Lawful, human-led corporate investigations conducted by experienced intelligence analysts to support critical business decisions, counterparty evaluations, executive vetting, and strategic risk management.
+          </p>
+
+          <div class="telemetry-rules font-mono text-xs text-muted">
+            <span>100% LAWFUL PUBLIC RECORDS</span>
+            <span class="separator">/</span>
+            <span>STRICT NON-INTRUSION CHARTER</span>
+            <span class="separator">/</span>
+            <span>HUMAN ANALYTICAL GOVERNANCE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Primary Practice Domains */}
+    <section class="practice-section" id="primary-domains">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <div class="section-kicker font-mono text-xs text-emerald font-bold">PRIMARY ADVISORY PRACTICES</div>
+          <h2 class="section-h2 font-display">Four Core Investigative Mandates</h2>
+          <p class="section-lead text-secondary text-sm">
+            Every engagement replaces fragmented public records and speculation with verified evidence, explicit attribution, and well-supported findings.
+          </p>
+        </div>
+
+        <div class="domains-grid">
+          {primaryDomains.map((domain) => (
+            <article class="domain-card panel-telemetry" id={domain.id}>
+              <div class="card-top font-mono text-xs">
+                <span class="text-emerald font-bold">{domain.code} // {domain.scopeTag}</span>
+                <span class="text-muted">PRIMARY PRACTICE</span>
+              </div>
+
+              <h3 class="card-title font-display">{domain.title}</h3>
+              {domain.secondaryTitle && (
+                <p class="card-sub font-mono text-xs text-emerald">{domain.secondaryTitle}</p>
+              )}
+
+              <p class="card-summary text-secondary text-sm leading-relaxed">
+                {domain.summary}
+              </p>
+
+              <div class="scope-block font-mono text-xs">
+                <span class="text-muted">EVIDENTIARY SOURCES:</span>
+                <p class="text-primary">{domain.scope}</p>
+              </div>
+
+              <div class="features-block">
+                <span class="features-label font-mono text-xs text-muted">VERIFIED SCOPE AREAS:</span>
+                <ul class="features-list text-secondary text-xs">
+                  {domain.technicalFeatures.map((feat) => (
+                    <li>
+                      <span class="text-emerald font-mono" aria-hidden="true">›</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="focus-block font-mono text-xs">
+                <span class="text-emerald font-bold">DECISION OUTCOME:</span>
+                <p class="text-secondary leading-relaxed">{domain.epistemicFocus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Supporting Technical & Documentary Research */}
+    <section class="supporting-section" id="supporting-disciplines">
+      <div class="grid-container">
+        <div class="section-header-col">
+          <div class="section-kicker font-mono text-xs text-muted font-bold">SUPPORTING DISCIPLINES</div>
+          <h2 class="section-h2 font-display">Technical &amp; Documentary Verification</h2>
+          <p class="section-lead text-secondary text-sm">
+            Specialized non-intrusive analysis supporting complex counterparty reviews, statutory filing reconciliations, and audit traceability.
+          </p>
+        </div>
+
+        <div class="supporting-grid">
+          {supportingDomains.map((domain) => (
+            <article class="support-card panel-telemetry" id={domain.id}>
+              <div class="card-top font-mono text-xs">
+                <span class="text-emerald font-bold">{domain.code}</span>
+                <span class="text-muted">{domain.scopeTag}</span>
+              </div>
+              <h3 class="support-title font-display">{domain.title}</h3>
+              <p class="text-secondary text-sm leading-relaxed">{domain.summary}</p>
+              <ul class="features-list text-secondary text-xs">
+                {domain.technicalFeatures.slice(0, 3).map((feat) => (
+                  <li>
+                    <span class="text-emerald font-mono" aria-hidden="true">›</span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Analytical Governance & Engagement CTA */}
+    <section class="cta-section">
+      <div class="grid-container">
+        <div class="cta-panel panel-telemetry">
+          <div class="cta-info">
+            <span class="font-mono text-xs text-emerald font-bold">GOVERNANCE &amp; ENGAGEMENT</span>
+            <h2 class="cta-title font-display">Commission a Scoped Investigation</h2>
+            <p class="text-secondary text-sm leading-relaxed">
+              Agletras adheres to strict ethical and legal boundaries across every engagement—utilizing lawful public records under mutual confidentiality guidelines. Review our ethical guarantees or contact {companyData.contacts.corporateEmail} to discuss scope.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href={paths.contact()} class="btn-primary">
+              <span>Initiate Scoping Inquiry</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href={paths.workflow()} class="btn-secondary">
+              <span>Inspect Methodology</span>
+            </a>
+            <a href={`${paths.about()}#guarantee`} class="btn-secondary">
+              <span>Non-Intrusion Charter</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .subpage-wrap {
+    padding-top: 100px;
+    padding-bottom: 120px;
+    background-color: var(--bg-deep);
+  }
+
+  .subpage-hero {
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 64px;
+  }
+
+  .hero-col {
+    grid-column: 1 / -1;
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .page-title {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .page-intro {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 68ch;
+  }
+
+  .telemetry-rules {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .separator {
+    color: var(--border-subtle);
+  }
+
+  .practice-section,
+  .supporting-section {
+    margin-bottom: 72px;
+  }
+
+  .section-header-col {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .section-kicker {
+    letter-spacing: 0.1em;
+  }
+
+  .section-h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .section-lead {
+    max-width: 72ch;
+    line-height: 1.6;
+  }
+
+  .domains-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .domain-card {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .card-sub {
+    margin-top: -8px;
+    letter-spacing: 0.04em;
+  }
+
+  .scope-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: rgba(3, 7, 5, 0.45);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  .features-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .features-label {
+    letter-spacing: 0.06em;
+  }
+
+  .features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    line-height: 1.5;
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .focus-block {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .supporting-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .support-card {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .support-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .cta-panel {
+    grid-column: 1 / -1;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border: 1px solid rgba(46, 186, 135, 0.3);
+  }
+
+  .cta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 78ch;
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .text-emerald {
+    color: var(--brand-green-bright);
+  }
+
+  @media (max-width: 1024px) {
+    .domains-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .supporting-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .subpage-wrap {
+      padding-top: 84px;
+      padding-bottom: 80px;
+    }
+
+    .domain-card,
+    .support-card,
+    .cta-panel {
+      padding: 24px 20px;
+    }
+
+    .cta-actions .btn-primary,
+    .cta-actions .btn-secondary {
+      width: 100%;
+    }
+  }
+</style>

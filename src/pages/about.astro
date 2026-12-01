@@ -87,8 +87,8 @@ import { paths } from '@/lib/routes'
           <p class="text-secondary leading-relaxed mt-2">
             Agletras does not engage in penetration testing, vulnerability exploitation, credential harvesting, unauthorized network intrusion, or clandestine surveillance. We do not accept assignments that require crossing into private, password-protected, or unconsented systems. All research is hypothesis-driven, evidence-classified, and 100% grounded in lawfully available open public sources.
           </p>
-          <div class="guarantee-actions mt-4">
-            <a href={paths.methodology()} class="text-emerald mr-6">Read Methodology Lifecycle →</a>
+          <div class="guarantee-actions">
+            <a href={paths.methodology()} class="text-emerald">Read Methodology Lifecycle →</a>
             <a href={paths.contact()} class="text-emerald">Initiate Scoped Engagement →</a>
           </div>
         </div>
@@ -216,6 +216,13 @@ import { paths } from '@/lib/routes'
     justify-content: space-between;
     border-bottom: 1px solid rgba(16, 185, 129, 0.15);
     padding-bottom: 10px;
+  }
+
+  .guarantee-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 16px;
   }
 
   .text-emerald {

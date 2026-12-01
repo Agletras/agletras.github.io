@@ -83,3 +83,15 @@ assert(!contactHtml.includes('contact@agletras.com'), 'Contact page must NOT inc
 assert(!contactHtml.includes('pranavbpawar13@gmail.com'), 'Contact page must NOT include private owner email')
 assert(contactHtml.includes('mailto:'), 'Contact form must use honest mailto protocol')
 console.log('✓ Honest contact dispatch protocol with standardized info.agletras@gmail.com verified.')
+
+// 5. Repaired dedicated pages: /human-led/, /capabilities/, /workflow/
+const humanLedHtml = fs.readFileSync(path.join(distDir, 'human-led/index.html'), 'utf8')
+assert(humanLedHtml.includes('Human-Led') && humanLedHtml.includes('Four Core Investigative Mandates'), 'Human-Led page must render intended investigative practice content')
+assert(humanLedHtml.includes('Business Partner &amp; Company Checks'), 'Human-Led page must include primary investigative mandates')
+
+const capabilitiesHtml = fs.readFileSync(path.join(distDir, 'capabilities/index.html'), 'utf8')
+assert(capabilitiesHtml.includes('Platform &amp; Research') && capabilitiesHtml.includes('40 Registered MCP Tools Across 6 Functional Suites'), 'Capabilities page must render intended platform capabilities and 40 tools')
+
+const workflowHtml = fs.readFileSync(path.join(distDir, 'workflow/index.html'), 'utf8')
+assert(workflowHtml.includes('The Five-Stage Research Workflow') && workflowHtml.includes('Five-Tier Epistemic Standard'), 'Workflow page must render 5-stage pipeline and epistemic methodology')
+console.log('✓ Verified /human-led/, /capabilities/, and /workflow/ dedicated static pages.')

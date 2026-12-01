@@ -5,6 +5,12 @@ import path from 'node:path'
 const canonicalRoutes = [
   '/',
   '/intelligence',
+  '/human-led',
+  '/human-led/',
+  '/capabilities',
+  '/capabilities/',
+  '/workflow',
+  '/workflow/',
   '/about',
   '/contact',
   '/terms',
@@ -27,6 +33,7 @@ const removedRoutes = [
   '/services/brand-impersonation-scam-research',
   '/services/cyber-threat-intelligence',
   '/services/research-automation',
+  '/nonexistent-route-verification',
 ]
 
 const distDir = path.resolve(process.cwd(), 'dist')

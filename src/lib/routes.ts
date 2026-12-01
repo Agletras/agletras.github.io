@@ -127,7 +127,7 @@ export function withBase(path: string): string {
   }
 
   if (path.startsWith('/#')) {
-    return `${base}/${path.slice(2)}`
+    return `${base}/#${path.slice(2)}`
   }
 
   const cleanPath = `/${path.replace(/^\/+/, '')}`
@@ -141,15 +141,18 @@ export function withBase(path: string): string {
 export const paths = {
   home: (): string => withBase('/'),
   intelligence: (): string => withBase('/intelligence'),
+  humanLed: (): string => withBase('/human-led/'),
+  capabilities: (): string => withBase('/capabilities/'),
+  workflow: (): string => withBase('/workflow/'),
   about: (): string => withBase('/about'),
   contact: (): string => withBase('/contact'),
   thankYou: (): string => withBase('/contact/thank-you'),
   privacy: (): string => withBase('/privacy'),
   terms: (): string => withBase('/terms'),
 
-  // Legacy anchor helpers.
+  // Section & workflow route helpers.
   research: (): string => withBase('/intelligence#services'),
-  methodology: (): string => withBase('/#workflow'),
+  methodology: (): string => withBase('/workflow/'),
   mcp: (): string => withBase('/intelligence#technology'),
   approach: (): string => withBase('/intelligence#capabilities'),
 } as const
@@ -161,6 +164,9 @@ export function allRoutes(): string[] {
   return [
     paths.home(),
     paths.intelligence(),
+    paths.humanLed(),
+    paths.capabilities(),
+    paths.workflow(),
     paths.about(),
     paths.contact(),
     paths.privacy(),
