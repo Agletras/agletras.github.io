@@ -71,7 +71,7 @@ for (const file of requiredFiles) {
 // 3. Verify sitemap.xml routes
 const sitemapContent = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8')
 
-const defaultSite = 'https://agletras.github.io'
+const defaultSite = 'https://agletras.tech'
 const testSiteOrigin = (process.env.SITE_URL?.trim() ? new URL(process.env.SITE_URL.trim()).origin : defaultSite).replace(/\/+$/, '')
 const testBasePath = process.env.BASE_PATH !== undefined
   ? (process.env.BASE_PATH.trim() === '/' || process.env.BASE_PATH.trim() === '' ? '' : process.env.BASE_PATH.trim().replace(/\/+$/, ''))
