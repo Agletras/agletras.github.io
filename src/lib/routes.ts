@@ -9,10 +9,10 @@
 /**
  * Build-time site origin validation.
  *
- * Defaults to the Agletras GitHub Pages domain.
+ * Defaults to the confirmed production domain.
  */
 export function resolveSiteUrl(raw?: string): string {
-  const defaultUrl = 'https://agletras.github.io'
+  const defaultUrl = 'https://agletras.tech'
 
   if (raw === undefined || raw === null || raw.trim() === '') {
     return defaultUrl
@@ -47,7 +47,7 @@ export function resolveSiteUrl(raw?: string): string {
  * Project base path resolution.
  *
  * Returns '' for root hosting, including:
- * https://agletras.github.io/
+ * https://agletras.tech/
  *
  * Use a path such as '/project-name' only for project-level hosting.
  */
