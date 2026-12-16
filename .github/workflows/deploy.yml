@@ -42,13 +42,13 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          SITE_URL: https://agletras.tech
+          SITE_URL: https://algetras.tech
           BASE_PATH: /
 
       - name: Verify build artifacts and routes
         run: npm test
         env:
-          SITE_URL: https://agletras.tech
+          SITE_URL: https://algetras.tech
           BASE_PATH: /
 
       - name: Upload artifact
@@ -78,7 +78,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          for host in agletras.tech www.agletras.tech; do
+          for host in algetras.tech www.algetras.tech; do
             echo "=== DNS records for ${host} ==="
             for type in A AAAA CNAME NS SOA CAA; do
               echo "--- ${type} ---"
@@ -86,11 +86,11 @@ jobs:
             done
           done
 
-          for url in https://agletras.tech/ http://agletras.tech/ https://agletras.tech/; do
+          for url in https://algetras.tech/ http://algetras.tech/; do
             echo "=== HTTP probe: ${url} ==="
             curl --silent --show-error --location --connect-timeout 10 --max-time 20 \
               --output /dev/null \
-              --write-out 'status=%{http_code} final_url=%{url_effective} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}\n' \
+              --write-out 'status=%{http_code} final_url=%{url_effective} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}\\n' \
               "${url}"
             echo "curl_exit=$?"
           done
