@@ -37,11 +37,11 @@ jobs:
       - name: Build root-hosted site
         run: npm run build
         env:
-          SITE_URL: https://agletras.tech
+          SITE_URL: https://algetras.tech
           BASE_PATH: /
 
       - name: Run test suite
         run: npm test
         env:
-          SITE_URL: https://agletras.tech
+          SITE_URL: https://algetras.tech
           BASE_PATH: /
