@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url'
  *
  * Validates and normalizes SITE_URL build-time configuration. Fails safely
  * with a descriptive error when an invalid origin or protocol is provided.
- * Defaults to the repository's GitHub Pages origin 'https://hrudyanshkayastha.github.io'
+ * Defaults to the confirmed production domain 'https://agletras.tech'
  * unless explicitly configured by the owner (e.g. via SITE_URL=https://agletras.com).
  *
  * @param {string | undefined} raw
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url'
  */
 function resolveSiteOrigin(raw) {
   if (raw === undefined || raw === null || raw.trim() === '') {
-    return 'https://agletras.github.io'
+    return 'https://agletras.tech'
   }
   const trimmed = raw.trim()
   let parsed
@@ -39,7 +39,7 @@ function resolveSiteOrigin(raw) {
     parsed = new URL(trimmed)
   } catch {
     throw new Error(
-      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://hrudyanshkayastha.github.io" or "https://agletras.pages.dev").`
+      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://agletras.tech" or "https://agletras.pages.dev").`
     )
   }
 
