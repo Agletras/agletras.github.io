@@ -42,13 +42,13 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          SITE_URL: https://agletras.github.io
+          SITE_URL: https://agletras.tech
           BASE_PATH: /
 
       - name: Verify build artifacts and routes
         run: npm test
         env:
-          SITE_URL: https://agletras.github.io
+          SITE_URL: https://agletras.tech
           BASE_PATH: /
 
       - name: Upload artifact
@@ -86,7 +86,7 @@ jobs:
             done
           done
 
-          for url in https://agletras.tech/ http://agletras.tech/ https://agletras.github.io/; do
+          for url in https://agletras.tech/ http://agletras.tech/ https://agletras.tech/; do
             echo "=== HTTP probe: ${url} ==="
             curl --silent --show-error --location --connect-timeout 10 --max-time 20 \
               --output /dev/null \
