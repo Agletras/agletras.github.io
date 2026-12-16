@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
  * measured and the owner accepts a decision record.
  *
  * DOMAIN HANDLING
- * The production domain is an open owner decision (OD-06). `site` is read from
+ * The production domain is confirmed as `algetras.tech`. `site` is read from
  * the build-time SITE_URL environment variable and is deliberately UNSET by
  * default. Until an owner confirms it we must not emit a canonical URL, an
  * absolute sitemap entry, or absolute social metadata: a guessed domain is a
@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url'
  *
  * Validates and normalizes SITE_URL build-time configuration. Fails safely
  * with a descriptive error when an invalid origin or protocol is provided.
- * Defaults to the confirmed production domain 'https://agletras.tech'
+ * Defaults to the confirmed production domain 'https://algetras.tech'
  * unless explicitly configured by the owner (e.g. via SITE_URL=https://agletras.com).
  *
  * @param {string | undefined} raw
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url'
  */
 function resolveSiteOrigin(raw) {
   if (raw === undefined || raw === null || raw.trim() === '') {
-    return 'https://agletras.tech'
+    return 'https://algetras.tech'
   }
   const trimmed = raw.trim()
   let parsed
@@ -39,7 +39,7 @@ function resolveSiteOrigin(raw) {
     parsed = new URL(trimmed)
   } catch {
     throw new Error(
-      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://agletras.tech" or "https://agletras.pages.dev").`
+      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://algetras.tech" or "https://agletras.pages.dev").`
     )
   }
 
