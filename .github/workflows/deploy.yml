@@ -73,3 +73,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Diagnose custom-domain DNS and HTTPS
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          for host in agletras.tech www.agletras.tech; do
+            echo "=== DNS records for ${host} ==="
+            for type in A AAAA CNAME; do
+              echo "--- ${type} ---"
+              dig +short "${host}" "${type}"
+            done
+          done
+
+          for url in https://agletras.tech/ http://agletras.tech/ https://agletras.github.io/; do
+            echo "=== HTTP probe: ${url} ==="
+            curl --silent --show-error --location --connect-timeout 10 --max-time 20 \
+              --output /dev/null \
+              --write-out 'status=%{http_code} final_url=%{url_effective} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}\n' \
+              "${url}"
+            echo "curl_exit=$?"
+          done
