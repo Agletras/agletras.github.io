@@ -16,34 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  configure-pages:
-    name: Configure GitHub Pages to use Actions
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-    continue-on-error: true
-    steps:
-      - name: Set Pages build type to workflow
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if gh api --method PUT "/repos/${GITHUB_REPOSITORY}/pages" \
-            -f build_type=workflow \
-            -f cname=agletras.tech \
-            -F 'source[branch]=main' \
-            -F 'source[path]=/'; then
-            echo "Pages publishing source updated to GitHub Actions."
-          else
-            echo "No existing Pages resource found by PUT; trying to create it in workflow mode."
-            gh api --method POST "/repos/${GITHUB_REPOSITORY}/pages" \
-              -f build_type=workflow \
-              -f cname=agletras.tech \
-              -F 'source[branch]=main' \
-              -F 'source[path]=/'
-          fi
-
   build:
-    needs: configure-pages
     name: Build
     runs-on: ubuntu-latest
 
