@@ -37,7 +37,7 @@ function resolveSiteOrigin(raw) {
     parsed = new URL(trimmed)
   } catch {
     throw new Error(
-      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://agletras.tech" or "https://agletras.pages.dev").`
+      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://agletras.tech" or "https://agletras.github.io").`
     )
   }
 
