@@ -73,6 +73,8 @@ npm run build
 The static distribution outputs to `./dist` via `npm run build`.
 
 - **GitHub Pages:** Automated via `.github/workflows/deploy.yml` with workflow dispatch support.
+- **Primary domain:** https://agletras.tech
+- **GitHub Pages domain:** https://agletras.github.io
 - **Cloudflare Pages:** Pre-configured with `pages_build_output_dir = "./dist"`, edge `_headers`, and `_redirects`.
 
 ## Inquiry & Contact
