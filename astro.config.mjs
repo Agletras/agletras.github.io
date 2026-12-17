@@ -10,12 +10,10 @@ import { fileURLToPath } from 'node:url'
  * measured and the owner accepts a decision record.
  *
  * DOMAIN HANDLING
- * The production domain is confirmed as `algetras.tech`. `site` is read from
- * the build-time SITE_URL environment variable and is deliberately UNSET by
- * default. Until an owner confirms it we must not emit a canonical URL, an
- * absolute sitemap entry, or absolute social metadata: a guessed domain is a
- * fabricated fact, and a wrong absolute URL risks search engines indexing the
- * wrong host (risk R9). `astro build` works without it.
+ * The production domain is confirmed as `agletras.tech`. `site` is read from
+ * the build-time SITE_URL environment variable and defaults to that confirmed
+ * production origin. Canonical URLs, sitemap entries, and social metadata
+ * therefore consistently use the approved domain.
  */
 
 /**
@@ -23,15 +21,15 @@ import { fileURLToPath } from 'node:url'
  *
  * Validates and normalizes SITE_URL build-time configuration. Fails safely
  * with a descriptive error when an invalid origin or protocol is provided.
- * Defaults to the confirmed production domain 'https://algetras.tech'
- * unless explicitly configured by the owner (e.g. via SITE_URL=https://agletras.com).
+ * Defaults to the confirmed production domain 'https://agletras.tech'
+ * unless explicitly configured by the owner (e.g. via SITE_URL=https://agletras.github.io).
  *
  * @param {string | undefined} raw
  * @returns {string}
  */
 function resolveSiteOrigin(raw) {
   if (raw === undefined || raw === null || raw.trim() === '') {
-    return 'https://algetras.tech'
+    return 'https://agletras.tech'
   }
   const trimmed = raw.trim()
   let parsed
@@ -39,7 +37,7 @@ function resolveSiteOrigin(raw) {
     parsed = new URL(trimmed)
   } catch {
     throw new Error(
-      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://algetras.tech" or "https://agletras.pages.dev").`
+      `Invalid SITE_URL: "${trimmed}". Must be a valid absolute HTTP or HTTPS URL (e.g. "https://agletras.tech" or "https://agletras.pages.dev").`
     )
   }
 
@@ -58,8 +56,8 @@ function resolveSiteOrigin(raw) {
 
 /**
  * Base path resolution for dual hosting support:
- * 1. GitHub Pages project subpath: '/agletras-intelligence' (default)
- * 2. Root-path hosting (Cloudflare Pages, custom domain): '/' via BASE_PATH="" or BASE_PATH="/"
+ * 1. GitHub Pages organization site and custom domain: '/' (default)
+ * 2. Optional project subpath when explicitly set through BASE_PATH.
  *
  * @param {string | undefined} raw
  * @returns {string}
@@ -70,7 +68,7 @@ function resolveBasePath(raw) {
     if (trimmed === '/' || trimmed === '') return '/'
     return trimmed.startsWith('/') ? trimmed.replace(/\/+$/, '') : `/${trimmed.replace(/\/+$/, '')}`
   }
-  // Default to repository project subpath for hrudyanshkayastha/agletras-intelligence
+  // The Agletras GitHub Pages site is hosted at the domain root by default.
   return '/'
 }
 
@@ -87,7 +85,7 @@ export default defineConfig({
   // Canonical site origin for absolute metadata, canonical links and sitemaps.
   site,
 
-  // Project base path for GitHub Pages subpath deployment.
+  // Root base path for agletras.github.io and agletras.tech.
   base,
 
   // Canonical platform-appropriate redirects from legacy routes to unified /intelligence
