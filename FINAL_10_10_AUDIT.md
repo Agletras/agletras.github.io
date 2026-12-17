@@ -1,7 +1,7 @@
 # AGLETRAS — FINAL 10/10 PRODUCTION EXCELLENCE AUDIT
 
 **Release Target:** Agletras Intelligence — AI-Native Research Platform & MCP Server  
-**Live Public Deployment:** [https://hrudyanshkayastha.github.io/agletras-intelligence/](https://hrudyanshkayastha.github.io/agletras-intelligence/)  
+**Live Public Deployment:** [https://agletras.tech/](https://agletras.tech/)  
 **GitHub Repository:** [https://github.com/hrudyanshkayastha/agletras-intelligence](https://github.com/hrudyanshkayastha/agletras-intelligence)  
 **Evaluator Roles:** Principal Product Designer, Senior Frontend Engineer, UX Architect, and DevOps Release Manager  
 **Audit Date:** November 12, 2026  
@@ -133,7 +133,7 @@ Two distinct user journeys are implemented with dedicated conversion pathways:
 ## 8. SEO, Metadata & Hosting Health
 
 - **Page Titles & Meta Descriptions:** Distinct, descriptive tags on every route.
-- **Canonical URLs:** Properly qualified under `https://hrudyanshkayastha.github.io/agletras-intelligence`.
+- **Canonical URLs:** Properly qualified under `https://agletras.tech`.
 - **Open Graph & Twitter Cards:** Configured with summary card format, titles, descriptions, and `/agletras-intelligence/logo.png`.
 - **Sitemap & Robots.txt:** `sitemap.xml` lists all 6 active public URLs with daily/weekly change frequency; `robots.txt` points directly to the sitemap.
 - **404 Handling:** Custom terminal-style error page with navigation back to Home and Capabilities.
