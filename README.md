@@ -80,7 +80,7 @@ The static distribution outputs to `./dist` via `npm run build`.
 ## Inquiry & Contact
 
 - **Inquiries:** [info.agletras@gmail.com](mailto:info.agletras@gmail.com)
-- **Official Repository:** [https://github.com/hrudyanshkayastha/agletras-intelligence.git](https://github.com/hrudyanshkayastha/agletras-intelligence.git)
+- **Official Repository:** [https://github.com/Agletras/agletras.github.io](https://github.com/hrudyanshkayastha/agletras-intelligence.git)
 
 ---
 
