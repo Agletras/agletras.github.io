@@ -36,4 +36,7 @@ assert(contact.includes('mailto:info.agletras@gmail.com'), 'Contact form must ad
 assert(contact.includes('press Send'), 'Contact form must explain the visitor sends from their email app')
 assert(!contact.includes('Form delivery setup pending'), 'Contact form must not remain disabled pending DNS')
 assert(!contact.includes('cf-turnstile'), 'Mailto form must not load unused third-party Turnstile scripts')
-console.log('✓ Agletras consultancy pages, claims, prices, SEO, report template and direct-email contact form verified.')
+const privacy = fs.readFileSync(path.join(dist, 'privacy/index.html'), 'utf8')
+assert(privacy.includes('press Send in their email application'), 'Privacy policy must describe the direct-email workflow')
+assert(privacy.includes('does not send form contents to a hosted form processor'), 'Privacy policy must disclose no hosted form processor')
+console.log('✓ Agletras consultancy pages, claims, prices, SEO, report template, direct-email contact form and matching privacy notice verified.')
