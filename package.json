@@ -14,7 +14,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "typecheck": "astro check",
-    "test": "node tests/site-redesign.test.mjs && node tests/brand-integrity.test.mjs",
+    "test": "node tests/site-redesign.test.mjs && node tests/brand-integrity.test.mjs && node tests/contact-worker.test.mjs",
     "test:contact": "node tests/contact-mailto.test.mjs",
     "test:terminal": "node tests/terminal-simulation.test.mjs",
     "lint": "eslint .",

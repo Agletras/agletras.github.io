@@ -43,3 +43,6 @@
 .site-placeholder { color: var(--text-muted); font-style: italic; }
 @media (max-width: 600px) { .site-page { padding: 96px 0 62px; } .site-wrap { width: min(100% - 28px, 1120px); } .site-section { padding: 48px 0; } .site-card { padding: 20px; } .site-actions > * { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .site-button { transition: none; } .site-button:hover { transform: none; } }
+
+.site-form .site-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.cf-turnstile { margin: 6px 0 4px; }

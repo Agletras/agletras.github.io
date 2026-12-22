@@ -35,7 +35,15 @@ npm run build
 
 ## Contact form
 
-The form is static HTML. It remains disabled until PUBLIC_CONTACT_FORM_ENDPOINT is configured at build time with an approved form-submission endpoint. Test a real delivery to the business inbox before enabling it.
+The contact form uses a Cloudflare Worker and Cloudflare Turnstile. The Worker source and setup instructions are in `cloudflare/contact-worker/`. The form remains disabled until:
+
+1. The pending Cloudflare zone for `agletras.tech` is activated after the complete current DNS inventory is reviewed and the registrar nameservers are deliberately changed. The staged zone currently has four GitHub Pages apex A records and `www` CNAME; the quick scan is not exhaustive.
+2. The dedicated Cloudflare Email Sending domain `notify.agletras.tech` is onboarded and its SPF/DKIM records are verified.
+3. The Worker is deployed and its Turnstile secret is configured as a Worker secret.
+4. The GitHub Actions repository variable `PUBLIC_CONTACT_FORM_ENDPOINT` is set to the deployed Worker URL ending in `/api/contact`.
+5. A real message is tested from both website hostnames.
+
+The recipient `info.agletras@gmail.com` is already verified in the Cloudflare account. No email has been sent and no Worker has been deployed as part of this branch change. Do not change registrar nameservers or merge/publish the site without separate owner approval.
 
 ## Accuracy notes
 

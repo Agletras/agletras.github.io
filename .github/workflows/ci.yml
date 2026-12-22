@@ -39,9 +39,11 @@ jobs:
         env:
           SITE_URL: https://agletras.tech
           BASE_PATH: /
+          PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.PUBLIC_CONTACT_FORM_ENDPOINT }}
 
       - name: Run test suite
         run: npm test
         env:
           SITE_URL: https://agletras.tech
           BASE_PATH: /
+          PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.PUBLIC_CONTACT_FORM_ENDPOINT }}
