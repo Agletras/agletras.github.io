@@ -1,39 +1,32 @@
-# Agletras Cloudflare contact worker
+# Agletras Cloudflare contact worker (optional backend)
 
-This Worker accepts the public contact form and sends a single transactional enquiry email to `info.agletras@gmail.com`.
+This Worker is retained as an optional future backend. **It is not connected to the currently published contact form.** The public site currently prepares a direct email draft in the visitor's own email application and requires the visitor to press Send.
 
 ## Current readiness
 
-- A managed Cloudflare Turnstile widget has been created for `agletras.tech` and `agletras.github.io`. Its public site key is embedded in the Contact page; the secret is not stored in this repository.
-- The Cloudflare account now reports `info.agletras@gmail.com` as a verified Email Sending destination. On the Workers Free plan, sending to a verified destination is allowed without a paid plan.
-- A Cloudflare zone for `agletras.tech` has been created but is still **pending**. Its assigned nameservers are `marek.ns.cloudflare.com` and `rafe.ns.cloudflare.com`; the registrar still reports the original Namify nameservers `cont603385.venus.orderbox-dns.com` and `cont603385.mercury.orderbox-dns.com`.
-- Four GitHub Pages apex A records and the `www` CNAME have been staged as DNS-only records in the pending Cloudflare zone. The quick scan did not find any MX, TXT, CAA, or other records, but Cloudflare warns that its scan is not exhaustive.
-- **Do not change the registrar nameservers or enable the public form until the complete existing DNS inventory has been reviewed and copied into Cloudflare.** The current zone cannot be activated for Email Sending until the registrar delegates the domain to Cloudflare.
-- The Worker is configured to send only to `info.agletras@gmail.com` and only from `website@notify.agletras.tech`. The dedicated sending subdomain keeps outbound authentication separate from the root domain's existing mail policy.
+- A managed Cloudflare Turnstile widget exists for `agletras.tech` and `agletras.github.io`; its secret is stored only as a Worker secret.
+- The Cloudflare account reports `info.agletras@gmail.com` as a verified Email Sending destination.
+- The Cloudflare zone for `agletras.tech` remains pending because the registrar has not delegated the domain to Cloudflare nameservers.
+- The Worker has an Email Sending binding restricted to `website@notify.agletras.tech` and `info.agletras@gmail.com`.
+- Cloudflare Email Sending requires Cloudflare DNS. The current public contact form deliberately avoids this dependency.
 
-## Required one-time account setup
+## To activate this optional backend in the future
 
-1. In Namify, export or review the full current DNS record list for `agletras.tech`. Include A, AAAA, CNAME, MX, TXT (SPF/DKIM/DMARC and verification), CAA, SRV, and any provider-specific records. Verify every website, email, and verification service that must continue working.
-2. Reconcile that inventory with the staged records in Cloudflare. Keep the root apex and `www` GitHub Pages records DNS-only. Do not delete or replace the existing provider's mail records as part of this contact-form setup.
-3. Only after the complete DNS set is reviewed and you explicitly approve the migration, change the registrar nameservers to `marek.ns.cloudflare.com` and `rafe.ns.cloudflare.com`. Do not make that change before the records have been checked. Verify the Cloudflare zone becomes active and both website hosts still resolve.
-4. Once the zone is active, go to **Compute & AI → Email Service → Email Sending** and onboard the dedicated sender domain `notify.agletras.tech`. This creates the outbound bounce MX/SPF records beneath `cf-bounce.notify.agletras.tech` and the DKIM record beneath `cf-bounce._domainkey.notify.agletras.tech`. It does not replace the apex MX records used for normal incoming mail. Verify the sending-domain DNS status.
-5. Deploy the Worker from this directory with Wrangler:
-   ```sh
-   npx wrangler deploy --config cloudflare/contact-worker/wrangler.toml
-   ```
-6. Set the Turnstile secret as a Worker secret. Retrieve it in the Cloudflare Turnstile widget settings; never commit it:
-   ```sh
-   npx wrangler secret put TURNSTILE_SECRET_KEY --config cloudflare/contact-worker/wrangler.toml
-   ```
-7. Check the Worker health endpoint, then set the GitHub repository Actions variable `PUBLIC_CONTACT_FORM_ENDPOINT` to the Worker URL ending in `/api/contact`. Leave it unset until the Worker and sending domain are ready.
-8. Run a real test enquiry from both `https://agletras.tech` and `https://agletras.github.io`. Confirm the message arrives in the inbox and reply-to points to the visitor. Check spam as well as inbox.
+1. Review and copy the complete current DNS inventory from the registrar before any nameserver migration. Include A, AAAA, CNAME, MX, TXT, CAA, SRV, verification and provider-specific records.
+2. Only after the complete DNS set is reconciled, explicitly approve and change the registrar nameservers to `marek.ns.cloudflare.com` and `rafe.ns.cloudflare.com`.
+3. Confirm the Cloudflare zone is active and the website and existing mail services still work.
+4. Onboard `notify.agletras.tech` in Cloudflare Email Sending and verify all generated SPF, DKIM, MX and DMARC records.
+5. Confirm the Worker deployment, secret bindings and health endpoint.
+6. Connect the Worker endpoint to the site only after a real delivery test has succeeded.
+
+Do not change registrar nameservers as part of the current direct-email form setup.
 
 ## Data and abuse controls
 
 - Exact-origin CORS allowlist for both Agletras website hosts.
-- Cloudflare Turnstile verification is mandatory; submissions fail closed if the server-side secret is absent or the token is invalid.
-- Server-side field validation, bounded request body, HTML escaping, honeypot, and no file uploads.
+- Cloudflare Turnstile verification is mandatory.
+- Server-side field validation, bounded request body, HTML escaping and a honeypot.
 - Email binding is restricted to one destination and one sender address.
 - The Worker does not write enquiries to a separate database. Do not log submitted names, email addresses, phone numbers or message contents.
 
-The Worker intentionally does not send automatic acknowledgement emails to visitors. It only routes enquiries to the Agletras inbox.
+The Worker does not send automatic acknowledgement emails to visitors.
