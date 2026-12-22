@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro'
+import { paths } from '@/lib/routes'
+---
+<BaseLayout title="Sample Company Research Report Template | Agletras" description="View the structure of an Agletras company research report, including evidence status, source dates and limitations. All fields are blank template placeholders." currentPath="/sample-report/">
+<div class="site-page"><section class="site-wrap"><p class="site-kicker">Sample report · Template</p><h1 class="site-title">A clear report structure, without invented findings.</h1><p class="site-lede">This is a report template. No real company has been assessed here. Bracketed text shows where information would be entered after an agreed research engagement.</p><div class="site-note"><strong>Template only:</strong> All details below are placeholders. They are not findings about a real company and must be completed from collected evidence.</div></section>
+<section class="site-section"><div class="site-wrap">
+<article class="site-report-section"><h3>1. Summary</h3><p class="site-placeholder">[Question, scope, key findings and decision points — to be completed.]</p></article>
+<article class="site-report-section"><h3>2. Company details</h3><div class="site-table-wrap"><table class="site-table"><tbody><tr><th>Field</th><th>Collected information</th></tr><tr><td>Legal name</td><td class="site-placeholder">[Not yet researched]</td></tr><tr><td>Registration number</td><td class="site-placeholder">[Not yet researched]</td></tr><tr><td>Jurisdiction / registered address</td><td class="site-placeholder">[Not yet researched]</td></tr><tr><td>GST status (if GSTIN supplied)</td><td class="site-placeholder">[Not yet checked]</td></tr></tbody></table></div></article>
+<article class="site-report-section"><h3>3. People and ownership</h3><p class="site-placeholder">[Directors, related companies and ownership information where available in accessible records. Unknown items remain identified as unknown.]</p></article>
+<article class="site-report-section"><h3>4. Findings</h3><p class="site-placeholder">[Finding, date, source reference, relevant passage and analyst note.]</p></article>
+<article class="site-report-section"><h3>5. Verification status</h3><p>Each claim is assessed against the evidence collected for the research. Verification does not guarantee that a claim is true.</p><p class="site-placeholder">[Claim] · [Supported / Partially supported / Contradicted / Conflicting evidence / Unsupported / Unverifiable] · [Evidence reference]</p></article>
+<article class="site-report-section"><h3>6. Unverified items</h3><p class="site-placeholder">[Information not located, not independently confirmed, inaccessible or outside the agreed scope.]</p></article>
+<article class="site-report-section"><h3>7. Sources with dates</h3><p class="site-placeholder">[Source title] · [Publisher] · [URL or record reference] · [Publication date, if shown] · [Access date]</p></article>
+<article class="site-report-section"><h3>8. Limitations</h3><p class="site-placeholder">[Source coverage, unavailable records, jurisdictional limits, conflicting information and other research constraints.]</p></article>
+</div></section>
+<section class="site-section"><div class="site-wrap"><h2>Need a report for a real company?</h2><p class="site-lede">Start with a company or supplier check and agree the scope before research begins.</p><div class="site-actions"><a class="site-button" href={paths.contact()}>Request a Company Check</a><a class="site-button secondary" href={paths.pricing()}>View Pricing</a></div></div></section></div>
+</BaseLayout>

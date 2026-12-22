@@ -88,12 +88,17 @@ export default defineConfig({
   // Root base path for agletras.github.io and agletras.tech.
   base,
 
-  // Canonical platform-appropriate redirects from legacy routes to unified /intelligence
+  // Legacy routes redirect to the current consultancy pages.
   redirects: {
-    '/approach': '/intelligence',
-    '/research': '/intelligence',
-    '/methodology': '/intelligence',
-    '/mcp': '/intelligence',
+    '/intelligence': '/services/',
+    '/human-led': '/services/#business-evidence',
+    '/capabilities': '/agletras-mcp/',
+    '/workflow': '/agletras-mcp/#workflow',
+    '/approach': '/services/',
+    '/research': '/services/',
+    '/methodology': '/agletras-mcp/#workflow',
+    '/mcp': '/agletras-mcp/',
+    '/contact/thank-you': '/contact/',
   },
 
   // Never ship dev-only behaviour into a production build.

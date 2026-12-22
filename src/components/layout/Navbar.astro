@@ -20,10 +20,10 @@ const activeNormalizedPath = stripBase(currentPath)
 
 const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
   { label: 'Home', href: paths.home() },
-  { label: 'Agletras Intelligence', href: paths.intelligence() },
-  { label: 'Human-Led Research', href: paths.humanLed() },
-  { label: 'Capabilities', href: paths.capabilities() },
-  { label: 'Methodology', href: paths.workflow() },
+  { label: 'Services', href: paths.services() },
+  { label: 'Pricing', href: paths.pricing() },
+  { label: 'Sample Report', href: paths.sampleReport() },
+  { label: 'Agletras MCP', href: paths.mcp() },
   { label: 'About', href: paths.about() },
   { label: 'Contact', href: paths.contact() },
 ]
@@ -46,7 +46,7 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
         />
         <div class="brand-titles">
           <span class="brand-name">AGLETRAS</span>
-          <span class="brand-tag">INTELLIGENCE</span>
+          <span class="brand-tag">RESEARCH &amp; INTELLIGENCE</span>
         </div>
       </a>
     </div>
@@ -77,7 +77,7 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
       </ul>
 
       <a href={paths.contact()} class="btn-primary header-cta">
-        <span>Get in Touch</span>
+        <span>Request a Check</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -125,7 +125,7 @@ const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
 
       <div class="mobile-cta-wrap">
         <a href={paths.contact()} class="btn-primary" style="width: 100%; text-align: center;">
-          Contact Intelligence Team
+          Request a Company Check
         </a>
       </div>
     </div>

@@ -1,87 +1,50 @@
-# Agletras Intelligence — Website
+# Agletras Website
 
-Official corporate website and product showcase for **Agletras Intelligence** — AI-native research infrastructure and Model Context Protocol (MCP) server.
+The official Agletras website, built with Astro and deployed as a static site.
 
-## Overview
+## Brand
 
-Agletras combines AI-native research infrastructure with human-led corporate intelligence to turn fragmented public information into structured, evidence-backed findings. Through its standardized Model Context Protocol interface, AI agents can orchestrate investigations, retrieve multi-format sources, index passages with exact character offsets, and verify factual claims against content-addressed local evidence stores.
+- Positioning: Technology Research & Intelligence Consultancy
+- Tagline: Evidence. Context. Confidence.
+- Closing line: Make better decisions with better information.
+- Primary domain: https://agletras.tech
+- GitHub Pages fallback: https://agletras.github.io
 
-## Architecture & Capabilities
+## Pages
 
-- **Interactive Research Cockpit:** Inspect execution traces, passage evidence graphs, and verified epistemic claim matrices.
-- **MCP Integration:** 40 registered Model Context Protocol tools spanning Ingestion, Evidence, Verification, Entity Resolution, and Synthesis.
-- **Agent Interoperability:** Pre-configured integration profiles for OpenCode, Claude Desktop, Cursor IDE, and Model-Free CLI.
-- **Local-First & Epistemic Rigor:** SQLite WAL storage, deterministic SHA-256 content addressing, outbound SSRF network guards, and 6 explicit epistemic states (`SUPPORTED`, `PARTIALLY SUPPORTED`, `CONTRADICTED`, `CONFLICTING EVIDENCE`, `UNSUPPORTED`, `UNVERIFIABLE`).
+- / — Home
+- /services/ — Services
+- /pricing/ — Company and supplier check pricing
+- /sample-report/ — Blank report template
+- /agletras-mcp/ — Research infrastructure
+- /about/ — About Agletras
+- /contact/ — Contact and enquiry form
+- /privacy/ and /terms/ — Legal drafts requiring owner and lawyer review
 
-## Tech Stack
+## Development
 
-- **Framework:** [Astro](https://astro.build/) (Static Site Generation)
-- **Language:** TypeScript
-- **Styling:** Vanilla CSS design tokens & responsive fluid typography
-- **Deployment:** GitHub Pages / Cloudflare Pages
+Requirements: Node.js 22.22+ and npm.
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- npm 10+
-
-### Installation
-
-```bash
-npm install
-```
-
-### Development
-
-```bash
+```sh
+npm ci
 npm run dev
-```
-
-### Quality Assurance & Static Build
-
-```bash
-# Typecheck Astro files
-npx astro check
-
-# Execute test suite (Route integrity, brand checksums, ethical boundaries)
+npm run check
 npm test
-
-# Build production static distribution
 npm run build
 ```
 
-## Repository Structure
+## Contact form
 
-```
-├── .github/workflows/   # GitHub Pages deployment automation
-├── public/              # Static assets, logo.png, Cloudflare _headers & _redirects
-├── src/
-│   ├── components/      # UI components (Cockpit, Tool Directory, Snippets, Layout)
-│   ├── lib/             # Routes, company data & utilities
-│   ├── pages/           # Astro page routes (/, /intelligence, /about, /contact, etc.)
-│   └── styles/          # Global styles and design system variables
-├── tests/               # Route verification & brand integrity assertions
-├── scripts/             # HTTP route verification runners
-├── astro.config.mjs     # Astro static generation & routing configuration
-└── tsconfig.json        # TypeScript compiler configuration
-```
+The form is static HTML. It remains disabled until PUBLIC_CONTACT_FORM_ENDPOINT is configured at build time with an approved form-submission endpoint. Test a real delivery to the business inbox before enabling it.
 
-## Hosting & Deployment
+## Accuracy notes
 
-The static distribution outputs to `./dist` via `npm run build`.
+- The current MCP server code registers 38 MCP tools.
+- The default retrieval path uses external public search providers, so the tool is local-first, not offline-only.
+- Optional cloud AI and vision models receive the content sent to their configured endpoint.
+- Monitoring/change checks are manually triggered; the website does not claim continuous monitoring.
+- The MCP repository is publicly accessible, but its licence has not yet been confirmed. Do not assume permission to reuse or redistribute the code.
 
-- **GitHub Pages:** Automated via `.github/workflows/deploy.yml` with workflow dispatch support.
-- **Primary domain:** https://agletras.tech
-- **GitHub Pages domain:** https://agletras.github.io
-- **Cloudflare Pages:** Pre-configured with `pages_build_output_dir = "./dist"`, edge `_headers`, and `_redirects`.
+## Deployment safety
 
-## Inquiry & Contact
-
-- **Inquiries:** [info.agletras@gmail.com](mailto:info.agletras@gmail.com)
-- **Official Repository:** [https://github.com/Agletras/agletras.github.io](https://github.com/hrudyanshkayastha/agletras-intelligence.git)
-
----
-
-© Agletras. All rights reserved.
+Do not merge changes or publish without explicit owner approval. Preserve the CNAME and deployment workflow unless the owner separately authorizes infrastructure changes.

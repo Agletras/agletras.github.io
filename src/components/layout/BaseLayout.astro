@@ -7,6 +7,7 @@ import BioluminescentCursor from '@/components/ui/BioluminescentCursor.astro'
 import BioluminescentSpotlight from '@/components/ui/BioluminescentSpotlight.astro'
 import { SITE_URL, BASE_PATH, withBase } from '@/lib/routes'
 import '@/styles/global.css'
+import '@/styles/marketing.css'
 
 interface Props {
   title?: string
@@ -17,8 +18,8 @@ interface Props {
 }
 
 const {
-  title = 'AGLETRAS — Open-Source Intelligence & Research Infrastructure',
-  description = 'Agletras builds research infrastructure and conducts corporate intelligence. We turn fragmented public records into structured, well-supported findings.',
+  title = 'Agletras | Business Research & Company Checks in India',
+  description = 'Market research, company and supplier checks, competitor intelligence, and technology analysis for clearer business decisions in India.',
   currentPath = Astro.url.pathname,
   ogImage = '/og-image.png',
   noindex = false,

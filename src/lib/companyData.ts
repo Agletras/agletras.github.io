@@ -462,7 +462,7 @@ export interface McpProductData {
 export const mcpProductData: McpProductData = {
   name: 'Agletras MCP',
   version: '0.2.0',
-  toolCount: 40,
+  toolCount: 38,
   pythonRequirement: 'Python 3.11+',
   transport: 'stdio (JSON-RPC 2.0)',
   repositoryUrl: 'https://github.com/Agletras/Agletras-mcp.git',
