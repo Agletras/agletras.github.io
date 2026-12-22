@@ -29,7 +29,8 @@ function json(data, status, origin, allowed) {
     headers.set('Access-Control-Allow-Headers', 'Content-Type');
     headers.set('Access-Control-Max-Age', '86400');
   }
-  return new Response(JSON.stringify(data), { status, headers });
+  const body = status === 204 ? null : JSON.stringify(data);
+  return new Response(body, { status, headers });
 }
 
 function clean(value, maxLength) {
