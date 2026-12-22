@@ -1,5 +1,5 @@
 const RECIPIENT_EMAIL = 'info.agletras@gmail.com';
-const SENDER_EMAIL = 'website@agletras.tech';
+const SENDER_EMAIL = 'website@notify.agletras.tech';
 const MAX_BODY_BYTES = 12_000;
 const SERVICES = new Set([
   'Research & Market Intelligence',

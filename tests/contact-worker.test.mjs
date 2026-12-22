@@ -74,7 +74,7 @@ try {
   assert.equal((await accepted.json()).ok, true);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'info.agletras@gmail.com');
-  assert.equal(sent[0].from.email, 'website@agletras.tech');
+  assert.equal(sent[0].from.email, 'website@notify.agletras.tech');
   assert.equal(sent[0].replyTo.email, 'visitor@example.com');
   assert.ok(!sent[0].html.includes('<script>alert(1)</script>'));
   assert.ok(sent[0].html.includes('&lt;script&gt;'));

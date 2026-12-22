@@ -6,7 +6,7 @@ workers_dev = true
 [[send_email]]
 name = "EMAIL"
 destination_address = "info.agletras@gmail.com"
-allowed_sender_addresses = ["website@agletras.tech"]
+allowed_sender_addresses = ["website@notify.agletras.tech"]
 
 [vars]
 ALLOWED_ORIGINS = "https://agletras.tech,https://agletras.github.io"
