@@ -20,7 +20,7 @@ globalThis.fetch = async (url, options) => {
   assert.equal(String(url), 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
   assert.equal(options.method, 'POST');
   assert.equal(new URLSearchParams(options.body).get('secret'), 'test-secret');
-  return new Response(JSON.stringify({ success: true, hostname: 'agletras.tech' }), {
+  return new Response(JSON.stringify({ success: true, action: 'contact', hostname: 'agletras.tech' }), {
     status: 200,
     headers: { 'content-type': 'application/json' },
   });
@@ -77,6 +77,17 @@ try {
   assert.equal(sent[0].replyTo.email, 'visitor@example.com');
   assert.ok(!sent[0].html.includes('<script>alert(1)</script>'));
   assert.ok(sent[0].html.includes('&lt;script&gt;'));
+
+  const wrongAction = await worker.fetch(request(formPayload()), {
+    ...env,
+    EMAIL: {
+      async send() {
+        throw new Error('Must not send when Turnstile action is mismatched');
+      },
+    },
+  });
+  assert.equal(wrongAction.status, 400);
+  assert.equal(sent.length, 1);
 
   const noSecret = await worker.fetch(request(formPayload()), {
     ALLOWED_ORIGINS: allowed,
