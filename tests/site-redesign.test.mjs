@@ -9,8 +9,9 @@ for (const page of ['index.html','services/index.html','pricing/index.html','sam
   assert(fs.statSync(file).size > 0, `Page ${page} must not be empty`)
 }
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-for (const phrase of ['Turn complex information into practical business decisions.','Check a company or supplier before you pay or sign.','Consultants','Law firms','Builders','Agencies and research firms','SMEs','Research &amp; Market Intelligence','Business &amp; Evidence Intelligence','AI Research &amp; Workflow Automation','Make better decisions with better information.']) {
-  assert(home.includes(phrase), `Homepage missing: ${phrase}`)
+const homeText = home.replaceAll('&amp;', '&')
+for (const phrase of ['Turn complex information into practical business decisions.','Check a company or supplier before you pay or sign.','Consultants','Law firms','Builders','Agencies and research firms','SMEs','Research & Market Intelligence','Business & Evidence Intelligence','AI Research & Workflow Automation','Make better decisions with better information.']) {
+  assert(homeText.includes(phrase), `Homepage missing: ${phrase}`)
 }
 assert(home.includes('<title>Agletras | Business Research &amp; Company Checks in India</title>'), 'Homepage title must match the approved SEO title')
 const description = home.match(/<meta name="description" content="([^"]+)"/)?.[1] || ''
