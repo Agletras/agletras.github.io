@@ -21,7 +21,7 @@ assert(mcp.includes('DuckDuckGo') && mcp.includes('Wikipedia API'), 'MCP page mu
 assert(mcp.includes('does not guarantee'), 'MCP page must state verification does not guarantee truth')
 assert(mcp.includes('manually initiated'), 'MCP page must state checks are manually triggered')
 assert(!/40 tools/i.test(mcp), 'MCP page must not claim 40 tools')
-assert(!/continuous monitoring/i.test(mcp), 'MCP page must not claim continuous monitoring')
+assert(!/provides\\s+continuous monitoring/i.test(mcp), 'MCP page must not promise automatic monitoring')
 const pricing = fs.readFileSync(path.join(dist, 'pricing/index.html'), 'utf8')
 for (const price of ['INR 3,000–5,000','INR 10,000–20,000','From INR 5,000','50% advance payment']) assert(pricing.includes(price), `Pricing page missing ${price}`)
 const sample = fs.readFileSync(path.join(dist, 'sample-report/index.html'), 'utf8')

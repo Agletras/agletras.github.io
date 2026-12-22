@@ -11,7 +11,7 @@ const linkedInUrl = 'https://www.linkedin.com/company/agletras/'
 <form class="site-form" action={formEndpoint || undefined} method="POST">
 <label for="contact-name">Name <input id="contact-name" name="name" autocomplete="name" required /></label>
 <label for="contact-email">Email <input id="contact-email" name="email" type="email" autocomplete="email" required /></label>
-<label for="contact-phone">Phone <input id="contact-phone" name="phone" type="tel" autocomplete="tel" /></label>
+<label for="contact-phone">Phone <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required /></label>
 <label for="contact-service">Service needed <select id="contact-service" name="service" required><option value="">Select a service</option><option>Research & Market Intelligence</option><option>Business & Evidence Intelligence</option><option>AI Research & Workflow Automation</option><option>Not sure yet</option></select></label>
 <label for="contact-details">Details <textarea id="contact-details" name="details" maxlength="4000" required placeholder="Describe the question, target company or market, geography and intended decision."></textarea></label>
 <label class="consent" for="contact-consent"><input id="contact-consent" name="consent" type="checkbox" value="yes" required /><span>I agree that Agletras may use these details to respond to this enquiry. I have not included sensitive or confidential records.</span></label>
