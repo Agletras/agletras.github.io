@@ -12,3 +12,4 @@
 - Added a contact form interface that remains disabled until a form endpoint is supplied and delivery can be tested.
 - Rewrote Privacy Policy and Terms as drafts and flagged legal review items.
 - Preserved existing logo assets, the custom-domain CNAME and deployment workflow.
+- Kept compatibility route helpers for still-present legacy components without restoring legacy page navigation.
