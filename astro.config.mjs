@@ -98,6 +98,7 @@ export default defineConfig({
     '/research': '/services/',
     '/methodology': '/agletras-mcp/#workflow',
     '/mcp': '/agletras-mcp/',
+    '/contact/thank-you': '/contact/',
   },
 
   // Never ship dev-only behaviour into a production build.
