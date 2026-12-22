@@ -97,12 +97,17 @@ async function verifyTurnstile(token, request, env, origin) {
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     body,
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) return { success: false };
   const result = await response.json();
   const expectedHost = new URL(origin).hostname;
   return {
-    success: result.success === true && result.hostname === expectedHost,
+    configured: true,
+    success:
+      result.success === true &&
+      result.action === 'contact' &&
+      result.hostname === expectedHost,
   };
 }
 
