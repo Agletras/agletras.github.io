@@ -44,12 +44,14 @@ jobs:
         env:
           SITE_URL: https://agletras.tech
           BASE_PATH: /
+          PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.PUBLIC_CONTACT_FORM_ENDPOINT }}
 
       - name: Verify build artifacts and routes
         run: npm test
         env:
           SITE_URL: https://agletras.tech
           BASE_PATH: /
+          PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.PUBLIC_CONTACT_FORM_ENDPOINT }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

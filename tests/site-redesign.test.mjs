@@ -31,5 +31,5 @@ assert(sample.includes('Sources with dates'), 'Sample report must include dated 
 assert(sample.includes('Limitations'), 'Sample report must include limitations')
 const contact = fs.readFileSync(path.join(dist, 'contact/index.html'), 'utf8')
 for (const field of ['name','email','phone','service','details','consent']) assert(contact.includes(`name="${field}"`), `Contact form missing field ${field}`)
-assert(contact.includes('Form delivery setup pending'), 'Contact form must not pretend delivery is configured')
+assert(contact.includes(process.env.PUBLIC_CONTACT_FORM_ENDPOINT ? 'Send enquiry' : 'Form delivery setup pending'), 'Contact form state must match endpoint configuration')
 console.log('✓ Agletras consultancy pages, claims, prices, SEO, report template and contact form verified.')
