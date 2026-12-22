@@ -3,13 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-12-23"
 workers_dev = true
 
-send_email = [
-  {
-    name = "EMAIL"
-    destination_address = "info.agletras@gmail.com"
-    allowed_sender_addresses = ["website@agletras.tech"]
-  }
-]
+[[send_email]]
+name = "EMAIL"
+destination_address = "info.agletras@gmail.com"
+allowed_sender_addresses = ["website@agletras.tech"]
 
 [vars]
 ALLOWED_ORIGINS = "https://agletras.tech,https://agletras.github.io"
