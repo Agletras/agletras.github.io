@@ -1,6 +1,9 @@
-# Agletras - Cloudflare Pages Edge Redirects
-# 301 Moved Permanently redirects for legacy routes to unified /intelligence
-/approach       /intelligence   301
-/research       /intelligence   301
-/methodology    /intelligence   301
-/mcp            /intelligence   301
+# Legacy routes for Cloudflare Pages; Astro also emits static redirects for GitHub Pages.
+/intelligence /services/ 301
+/human-led /services/#business-evidence 301
+/capabilities /agletras-mcp/ 301
+/workflow /agletras-mcp/#workflow 301
+/approach /services/ 301
+/research /services/ 301
+/methodology /agletras-mcp/#workflow 301
+/mcp /agletras-mcp/ 301

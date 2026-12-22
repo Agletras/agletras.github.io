@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro'
+import { paths } from '@/lib/routes'
+---
+<BaseLayout title="Services | Agletras Technology Research & Intelligence" description="Explore Agletras services in market intelligence, company and supplier research, evidence organization, and AI-assisted research workflows." currentPath="/services/">
+<div class="site-page"><section class="site-wrap"><p class="site-kicker">Services</p><h1 class="site-title">Research that helps answer business questions.</h1><p class="site-lede">Choose a research area or combine them into one scoped engagement. The work, sources and deliverables are agreed before it begins.</p></section>
+<section class="site-section"><div class="site-wrap"><div class="site-grid">
+<article class="site-card"><p class="site-kicker">A · Custom quote</p><h2>Research & Market Intelligence</h2><p>Market, industry, competitor and technology research. Opportunity analysis based on the question, geography, time period and information available.</p><ul class="site-list"><li>Market and industry research</li><li>Competitor intelligence</li><li>Technology analysis and comparisons</li><li>Opportunity briefs</li></ul></article>
+<article class="site-card" id="business-evidence"><p class="site-kicker">B · Fixed packages available</p><h2>Business & Evidence Intelligence</h2><p>Company and supplier research using accessible public information, with organized evidence and clear references.</p><ul class="site-list"><li>Company and supplier checks</li><li>Public-source due diligence</li><li>People, directorship and relationship research where records are available</li><li>Evidence registers and source lists</li></ul><p><a class="site-button secondary" href={paths.pricing()}>View company check pricing</a></p></article>
+<article class="site-card"><p class="site-kicker">C · Custom quote</p><h2>AI Research & Workflow Automation</h2><p>AI-assisted workflows to make research tasks easier to repeat and review.</p><ul class="site-list"><li>Research workflow design</li><li>Source collection and organization</li><li>Citation tracking</li><li>Structured report generation and prototypes</li></ul><p><a class="site-button secondary" href={paths.mcp()}>See Agletras MCP infrastructure</a></p></article>
+</div></div></section>
+<section class="site-section"><div class="site-wrap"><h2>Every engagement starts with scope.</h2><p class="site-lede">We agree the question, sources, limits, delivery format and fee before starting.</p><div class="site-actions"><a class="site-button" href={paths.contact()}>Discuss a research requirement</a></div></div></section></div>
+</BaseLayout>
