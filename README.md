@@ -35,15 +35,14 @@ npm run build
 
 ## Contact form
 
-The contact form uses a Cloudflare Worker and Cloudflare Turnstile. The Worker source and setup instructions are in `cloudflare/contact-worker/`. The form remains disabled until:
+The public contact form uses a direct `mailto:` flow and does not depend on a DNS migration, Cloudflare Email Sending, a hosted form processor, or a separate submission database.
 
-1. The pending Cloudflare zone for `agletras.tech` is activated after the complete current DNS inventory is reviewed and the registrar nameservers are deliberately changed. The staged zone currently has four GitHub Pages apex A records and `www` CNAME; the quick scan is not exhaustive.
-2. The dedicated Cloudflare Email Sending domain `notify.agletras.tech` is onboarded and its SPF/DKIM records are verified.
-3. The Worker is deployed and its Turnstile secret is configured as a Worker secret.
-4. The GitHub Actions repository variable `PUBLIC_CONTACT_FORM_ENDPOINT` is set to the deployed Worker URL ending in `/api/contact`.
-5. A real message is tested from both website hostnames.
+- The browser validates the fields and prepares an email draft addressed to `info.agletras@gmail.com`.
+- The visitor reviews the draft and presses **Send** in their own email application. This is not silent or automatic background delivery.
+- If the visitor has no default email application configured, the page provides a direct email link.
+- The form does not submit its field values to a third-party form endpoint.
 
-The recipient `info.agletras@gmail.com` is already verified in the Cloudflare account. No email has been sent and no Worker has been deployed as part of this branch change. Do not change registrar nameservers or merge/publish the site without separate owner approval.
+The Cloudflare Worker in `cloudflare/contact-worker/` is retained as an optional future backend experiment and is not connected to the public contact form. Its Email Sending binding requires an active Cloudflare DNS zone and verified sender-domain records before it can send mail.
 
 ## Accuracy notes
 
@@ -55,4 +54,4 @@ The recipient `info.agletras@gmail.com` is already verified in the Cloudflare ac
 
 ## Deployment safety
 
-Do not merge changes or publish without explicit owner approval. Preserve the CNAME and deployment workflow unless the owner separately authorizes infrastructure changes.
+Preserve the existing `CNAME`, GitHub Pages deployment and custom-domain settings. The direct-email form requires no registrar nameserver changes.
