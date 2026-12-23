@@ -5,54 +5,6 @@ const currentEmail = 'info.agletras@gmail.com'
 const linkedInUrl = 'https://www.linkedin.com/company/agletras/'
 ---
 <BaseLayout title="Contact Agletras | Request a Company Check" description="Contact Agletras about company and supplier checks, market research, competitor intelligence and technology research." currentPath="/contact/">
-<div class="site-page"><section class="site-wrap"><p class="site-kicker">Contact</p><h1 class="site-title">Tell us what you need to understand.</h1><p class="site-lede">Share the research question, the company or market involved, and the decision you need to make. Do not send sensitive or confidential records through this website form.</p><div class="site-note">Your details are prepared as an email draft in your own email app. This site does not send the form data to a third-party form processor or a separate form database. Do not include passwords, identity documents, private financial details or confidential records.</div></section>
-<section class="site-section"><div class="site-wrap"><h2>Research enquiry</h2>
-<form id="contact-enquiry-form" class="site-form" action={'mailto:' + currentEmail} method="POST" enctype="text/plain">
-<label for="contact-name">Name <input id="contact-name" name="name" autocomplete="name" maxlength="120" required /></label>
-<label for="contact-email">Email <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-<label for="contact-phone">Phone <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="50" required /></label>
-<label for="contact-service">Service needed <select id="contact-service" name="service" required><option value="">Select a service</option><option>Research & Market Intelligence</option><option>Business & Evidence Intelligence</option><option>AI Research & Workflow Automation</option><option>Not sure yet</option></select></label>
-<label for="contact-details">Details <textarea id="contact-details" name="details" maxlength="2000" required placeholder="Describe the question, target company or market, geography and intended decision."></textarea></label>
-<label class="consent" for="contact-consent"><input id="contact-consent" name="consent" type="checkbox" value="yes" required /><span>I agree that Agletras may use these details to respond to this enquiry. I have not included sensitive or confidential records.</span></label>
-<button class="site-button" type="submit">Open email draft</button>
-<p id="contact-status" class="site-meta" role="status" aria-live="polite">When you select Open email draft, your email app will open with the enquiry addressed to info.agletras@gmail.com. Review the message and press Send in that app. The website itself does not send it.</p>
-<p class="site-meta">No email app opened? Send your enquiry directly to <a href={'mailto:' + currentEmail}>info.agletras@gmail.com</a>.</p>
-</form>
-<script is:inline>
-(() => {
-  const form = document.getElementById('contact-enquiry-form');
-  if (!form) return;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const values = new FormData(form);
-    const name = String(values.get('name') || '').trim();
-    const email = String(values.get('email') || '').trim();
-    const phone = String(values.get('phone') || '').trim();
-    const service = String(values.get('service') || '').trim();
-    const details = String(values.get('details') || '').trim();
-    const subject = 'Agletras research enquiry - ' + service;
-    const body = [
-      'New Agletras website enquiry',
-      '',
-      'Name: ' + name,
-      'Email: ' + email,
-      'Phone: ' + phone,
-      'Service: ' + service,
-      '',
-      'Details:',
-      details,
-      '',
-      'Consent: The sender agreed that Agletras may use these details to respond.'
-    ].join('\n');
-    const mailto = 'mailto:info.agletras@gmail.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('contact-status').textContent =
-      'Opening your email app. Review the pre-filled enquiry and press Send there. If no app opens, use the direct email link below.';
-    window.location.href = mailto;
-  });
-})();
-</script>
-</div></section>
+<div class="site-page"><section class="site-wrap"><p class="site-kicker">Contact</p><h1 class="site-title">Tell us what you need to understand.</h1><p class="site-lede">For enquiries, contact Agletras using the email or LinkedIn details below. Please do not send sensitive or confidential records.</p></section>
 <section class="site-section"><div class="site-wrap"><h2>Current contact channels</h2><p>Email: <a href={'mailto:' + currentEmail}>{currentEmail}</a></p><p>LinkedIn: <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">Agletras on LinkedIn</a></p><p class="site-meta">Business phone: awaiting owner confirmation.</p><div class="site-actions"><a class="site-button secondary" href={paths.pricing()}>Company check pricing</a></div></div></section></div>
 </BaseLayout>
